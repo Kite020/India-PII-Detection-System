@@ -39,24 +39,54 @@ def _safe_name(s: str) -> str:
 
 
 class JobManager:
-    def __init__(self, db, storage, runtime, reports_dir: str, workers: int = 2):
-        self.db, self.storage, self.runtime, self.reports_dir = db, storage, runtime, reports_dir
+    def __init__(
+        self,
+        db,
+        storage,
+        runtime,
+        reports_dir: str,
+        workers: int = 2,
+        visitor_storage=None,
+    ):
+        self.db = db
+        self.storage = storage
+        self.visitor_storage = visitor_storage
+        self.runtime = runtime
+        self.reports_dir = reports_dir
+
         os.makedirs(reports_dir, exist_ok=True)
-        self.pool = ThreadPoolExecutor(max_workers=workers, thread_name_prefix="scan")
+        self.pool = ThreadPoolExecutor(
+            max_workers=workers,
+            thread_name_prefix="scan",
+        )
         self._cancel: dict[str, threading.Event] = {}
 
     # ------------------------------------------------------------------ public
-    def submit(self, *, name, description, buckets, mode, types, sampling_pct=100,
+    def submit(self, *, visitor_id, name, description, buckets, mode, types, sampling_pct=100,
                max_size_mb=50, include_exts=None, exclude_prefixes=None) -> str:
         """buckets: [{"name":..., "prefix": ...}]"""
         job_id = uuid.uuid4().hex[:12]
         scope = {"buckets": buckets, "sampling_pct": sampling_pct, "max_size_mb": max_size_mb,
                  "include_exts": include_exts or [], "exclude_prefixes": exclude_prefixes or []}
         with self.db.conn() as c:
-            c.execute("INSERT INTO jobs (id,name,description,status,created_at,mode,enabled_types,scope_json,backend) "
-                      "VALUES (?,?,?,?,?,?,?,?,?)",
-                      (job_id, name, description, "QUEUED", _now(), mode, json.dumps(types),
-                       json.dumps(scope), self.storage.name))
+            c.execute(
+                "INSERT INTO jobs "
+                "(id, visitor_id, name, description, status, created_at, "
+                "mode, enabled_types, scope_json, backend) "
+                "VALUES (?,?,?,?,?,?,?,?,?,?)",
+                (
+                    job_id,
+                    visitor_id,
+                    name,
+                    description,
+                    "QUEUED",
+                    _now(),
+                    mode,
+                    json.dumps(types),
+                    json.dumps(scope),
+                    self.storage.name,
+                ),
+            )
             for b in buckets:
                 c.execute("INSERT INTO job_buckets (job_id,bucket,prefix) VALUES (?,?,?)",
                           (job_id, b["name"], b.get("prefix", "")))
@@ -94,6 +124,18 @@ class JobManager:
         cancel = self._cancel[job_id]
         with self.db.conn() as c:
             job = dict(c.execute("SELECT * FROM jobs WHERE id=?", (job_id,)).fetchone())
+        visitor_id = job.get("visitor_id")
+
+        if not visitor_id:
+            raise StorageError("Job has no associated visitor identity.")
+
+        if self.visitor_storage is None:
+            raise StorageError(
+                "Visitor-isolated storage is not configured. "
+                "Anonymous scanning currently requires the local backend."
+            )
+
+        job_storage = self.visitor_storage.for_visitor(visitor_id)
         scope = json.loads(job["scope_json"])
         types = json.loads(job["enabled_types"])
         detector = MaciePlusPlusDetector(mode=job["mode"], enabled_types=types)
@@ -111,7 +153,7 @@ class JobManager:
         plan = []                                    # (bucket, ObjectInfo, status, reason)
         for b in scope["buckets"]:
             try:
-                objs = self.storage.list_objects(b["name"], b.get("prefix", ""))
+                objs = job_storage.list_objects(b["name"], b.get("prefix", ""))
             except StorageError as e:
                 with self.db.conn() as c:
                     c.execute("INSERT INTO job_objects (job_id,bucket,object_key,status,reason) VALUES (?,?,?,?,?)",
@@ -144,7 +186,7 @@ class JobManager:
                 tot["skipped"] += 1; pb["skipped"] += 1
             else:
                 try:
-                    data = self.storage.get_object(bucket, obj.key)
+                    data = job_storage.get_object(bucket, obj.key)
                     docs = extract_documents(obj.key, data)
                     rows = []
                     for doc_name, text in docs:

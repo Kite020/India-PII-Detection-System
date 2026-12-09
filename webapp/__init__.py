@@ -54,15 +54,40 @@ def create_app(config: Config | None = None, storage=None) -> Flask:
     app.config["MAX_CONTENT_LENGTH"] = cfg.MAX_UPLOAD_MB * 1024 * 1024
     app.config["SECRET_KEY"] = _secret_key(cfg)
     app.config["TESTING"] = bool(getattr(cfg, "TESTING", False))
+    # Anonymous visitor session configuration
+    app.config["SESSION_COOKIE_HTTPONLY"] = True
+    app.config["SESSION_COOKIE_SAMESITE"] = "Lax"
+    app.config["SESSION_COOKIE_SECURE"] = not app.config["TESTING"]
+    app.config["PERMANENT_SESSION_LIFETIME"] = dt.timedelta(days=7)
     app.jinja_env.filters["filesize"] = _filesize
     app.jinja_env.filters["dt"] = _dt
 
     runtime = Runtime(cfg.DATA_DIR)
     db = Database(os.path.join(cfg.DATA_DIR, "macie_pp.db"))
     backend = storage or make_backend(cfg)
+
+    if cfg.STORAGE_BACKEND == "local":
+        from .storage import VisitorStorage
+
+        visitor_storage = VisitorStorage(
+            os.path.join(cfg.DATA_DIR, "s3")
+        )
+    else:
+        visitor_storage = None
     app.extensions["macie"] = {
-        "cfg": cfg, "runtime": runtime, "db": db, "storage": backend,
-        "jobs": JobManager(db, backend, runtime, os.path.join(cfg.DATA_DIR, "reports"), cfg.SCAN_WORKERS),
+        "cfg": cfg,
+        "runtime": runtime,
+        "db": db,
+        "storage": backend,
+        "visitor_storage": visitor_storage,
+        "jobs": JobManager(
+            db,
+            backend,
+            runtime,
+            os.path.join(cfg.DATA_DIR, "reports"),
+            cfg.SCAN_WORKERS,
+            visitor_storage=visitor_storage,
+        ),
         "learn": LearnManager(db, runtime),
     }
     if cfg.MODEL_S3_URI and cfg.STORAGE_BACKEND == "s3":
@@ -80,6 +105,13 @@ def create_app(config: Config | None = None, storage=None) -> Flask:
                 return ("Authentication required", 401, {"WWW-Authenticate": 'Basic realm="Macie++"'})
         if "csrf" not in session:
             session["csrf"] = secrets.token_hex(16)
+
+        # Assign a unique identity to each anonymous browser session
+        if "visitor_id" not in session:
+            session["visitor_id"] = secrets.token_urlsafe(32)
+
+        session.permanent = True
+        g.visitor_id = session["visitor_id"]
         if request.method in ("POST", "PUT", "DELETE") and not request.path.startswith("/api/v1/"):
             tok = request.form.get("csrf_token") or request.headers.get("X-CSRF-Token") or ""
             if not hmac.compare_digest(tok, session.get("csrf", "")):
