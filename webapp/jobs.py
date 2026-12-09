@@ -46,17 +46,31 @@ class JobManager:
         self._cancel: dict[str, threading.Event] = {}
 
     # ------------------------------------------------------------------ public
-    def submit(self, *, name, description, buckets, mode, types, sampling_pct=100,
+    def submit(self, *, visitor_id, name, description, buckets, mode, types, sampling_pct=100,
                max_size_mb=50, include_exts=None, exclude_prefixes=None) -> str:
         """buckets: [{"name":..., "prefix": ...}]"""
         job_id = uuid.uuid4().hex[:12]
         scope = {"buckets": buckets, "sampling_pct": sampling_pct, "max_size_mb": max_size_mb,
                  "include_exts": include_exts or [], "exclude_prefixes": exclude_prefixes or []}
         with self.db.conn() as c:
-            c.execute("INSERT INTO jobs (id,name,description,status,created_at,mode,enabled_types,scope_json,backend) "
-                      "VALUES (?,?,?,?,?,?,?,?,?)",
-                      (job_id, name, description, "QUEUED", _now(), mode, json.dumps(types),
-                       json.dumps(scope), self.storage.name))
+            c.execute(
+                "INSERT INTO jobs "
+                "(id, visitor_id, name, description, status, created_at, "
+                "mode, enabled_types, scope_json, backend) "
+                "VALUES (?,?,?,?,?,?,?,?,?,?)",
+                (
+                    job_id,
+                    visitor_id,
+                    name,
+                    description,
+                    "QUEUED",
+                    _now(),
+                    mode,
+                    json.dumps(types),
+                    json.dumps(scope),
+                    self.storage.name,
+                ),
+            )
             for b in buckets:
                 c.execute("INSERT INTO job_buckets (job_id,bucket,prefix) VALUES (?,?,?)",
                           (job_id, b["name"], b.get("prefix", "")))
