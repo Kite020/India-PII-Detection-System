@@ -218,7 +218,6 @@ Covers detectors, the class-incremental model, the accuracy gate, GLiNER integra
 - Forgetting is **bounded** (old recall may drop up to 3 points per session) but not zero, and small drifts can accumulate across many sessions.
 - GLiNER gives no measurable gain once the learned pattern is good; it is a complementary check.
 - The Amazon Macie comparison is based on AWS documentation, not a head-to-head run.
-- The S3 backend is tested against an in-memory fake; run it once against your own account (or MinIO/LocalStack) before relying on it.
 - Use only synthetic or anonymised examples. Do not commit real personal data (Aadhaar Act, section 29; DPDP Act, 2023).
  
 ## References
@@ -235,6 +234,5 @@ Covers detectors, the class-incremental model, the accuracy gate, GLiNER integra
 MIT Lisence
 
 ## Author
-
 Ankita Dash
  
