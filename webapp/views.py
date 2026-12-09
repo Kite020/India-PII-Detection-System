@@ -6,7 +6,7 @@ import os
 import posixpath
 import zipfile
 
-from flask import (Blueprint, Response, abort, current_app, flash, jsonify, redirect, render_template,
+from flask import (Blueprint, Response, abort, current_app, flash, g, jsonify, redirect, render_template,
                    request, send_file, url_for)
 
 from macie_plus_plus.coverage import classify_object
@@ -229,10 +229,20 @@ def job_new():
         except ValueError:
             pct, mb = 100, 50
         jid = M()["jobs"].submit(
-            name=name, description=request.form.get("description", ""),
-            buckets=[{"name": b, "prefix": prefix if len(sel) == 1 else ""} for b in sel],
-            mode=request.form.get("mode", "high_precision"), types=types, sampling_pct=pct, max_size_mb=mb,
-            include_exts=inc, exclude_prefixes=excl)
+            visitor_id=g.visitor_id,
+            name=name,
+            description=request.form.get("description", ""),
+            buckets=[
+                {"name": b, "prefix": prefix if len(sel) == 1 else ""}
+                for b in sel
+            ],
+            mode=request.form.get("mode", "high_precision"),
+            types=types,
+            sampling_pct=pct,
+            max_size_mb=mb,
+            include_exts=inc,
+            exclude_prefixes=excl,
+        )
         return redirect(url_for("main.job_detail", job_id=jid))
     try:
         bl = st.list_buckets()
