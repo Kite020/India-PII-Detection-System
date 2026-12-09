@@ -3,13 +3,13 @@
     "PHONE_NUMBER",
     "POLICY_NO",
     "MRN",
-    "EMP_ID"
+    "UPI_ID"
   ],
   "examples_per_session": {
     "PHONE_NUMBER": 80,
     "POLICY_NO": 32,
     "MRN": 12,
-    "EMP_ID": 8
+    "UPI_ID": 8
   },
   "gliner_available": false,
   "learn": {
@@ -37,7 +37,7 @@
       "old_macro_recall_after": 0.9246908602150539,
       "held_out_headline": 1.0
     },
-    "EMP_ID": {
+    "UPI_ID": {
       "promoted": true,
       "decision": "accepted",
       "n_examples": 8,
@@ -87,7 +87,7 @@
       "max": 0.0,
       "worst": "numbers_named_other_column"
     },
-    "EMP_ID": {
+    "UPI_ID": {
       "rates": {
         "numbers_named_other_column": 0.0,
         "numbers_generic_header": 0.0,
@@ -124,7 +124,7 @@
       "table_headerless": 1.0,
       "sentence_bare": 0.875
     },
-    "EMP_ID": {
+    "UPI_ID": {
       "table_named": 1.0,
       "sentence_keyword": 1.0,
       "table_generic": 1.0,
@@ -136,13 +136,13 @@
     "PHONE_NUMBER": 1.0,
     "POLICY_NO": 0.9938,
     "MRN": 1.0,
-    "EMP_ID": 1.0
+    "UPI_ID": 1.0
   },
   "without_context_recall": {
     "PHONE_NUMBER": 0.7292,
     "POLICY_NO": 0.7042,
     "MRN": 1.0,
-    "EMP_ID": 1.0
+    "UPI_ID": 1.0
   },
   "forgetting_matrix": {
     "PHONE_NUMBER": {
@@ -157,11 +157,11 @@
       "POLICY_NO": 1.0,
       "MRN": 1.0
     },
-    "EMP_ID": {
+    "UPI_ID": {
       "PHONE_NUMBER": 1.0,
       "POLICY_NO": 1.0,
       "MRN": 1.0,
-      "EMP_ID": 1.0
+      "UPI_ID": 1.0
     }
   },
   "ablation_policy": {
@@ -274,55 +274,55 @@
       "PHONE_NUMBER": 0.0,
       "POLICY_NO": 0.0,
       "MRN": 0.0,
-      "EMP_ID": 0.0
+      "UPI_ID": 0.0
     },
     "tracking_no (12 digits)": {
       "PHONE_NUMBER": 0.0,
       "POLICY_NO": 0.0,
       "MRN": 0.0,
-      "EMP_ID": 0.0
+      "UPI_ID": 0.0
     },
     "random 9-11 digits, no header": {
       "PHONE_NUMBER": 0.0,
       "POLICY_NO": 0.0,
       "MRN": 0.0,
-      "EMP_ID": 0.0
+      "UPI_ID": 0.0
     },
     "amount": {
       "PHONE_NUMBER": 0.0,
       "POLICY_NO": 0.0,
       "MRN": 0.0,
-      "EMP_ID": 0.0
+      "UPI_ID": 0.0
     },
     "pincode": {
       "PHONE_NUMBER": 0.0,
       "POLICY_NO": 0.0,
       "MRN": 0.0,
-      "EMP_ID": 0.0
+      "UPI_ID": 0.0
     },
     "10d starting 6-9, header 'value'": {
       "PHONE_NUMBER": 0.0,
       "POLICY_NO": 0.0,
       "MRN": 0.0,
-      "EMP_ID": 0.0
+      "UPI_ID": 0.0
     },
     "10d, no header": {
       "PHONE_NUMBER": 0.0,
       "POLICY_NO": 0.0,
       "MRN": 0.0,
-      "EMP_ID": 0.0
+      "UPI_ID": 0.0
     },
     "unix timestamps, no header": {
       "PHONE_NUMBER": 0.0,
       "POLICY_NO": 0.0,
       "MRN": 0.0,
-      "EMP_ID": 0.0
+      "UPI_ID": 0.0
     },
     "11d, no header": {
       "PHONE_NUMBER": 0.0,
       "POLICY_NO": 0.0,
       "MRN": 0.0,
-      "EMP_ID": 0.0
+      "UPI_ID": 0.0
     }
   }
 }
