@@ -1,0 +1,25 @@
+[project]
+name = "macie-plus-plus"
+version = "0.3.2"
+description = "India-specific sensitive-data (PII) discovery for S3 with a class-incremental ML model"
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.26", "scipy>=1.11", "Flask>=3.0"]
+
+[project.optional-dependencies]
+aws = ["boto3>=1.34"]
+pdf = ["pypdf>=4.0"]
+prod = ["gunicorn>=21.2"]
+
+[project.scripts]
+macie-pp = "macie_plus_plus.cli:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["macie_plus_plus*", "webapp*"]
+
+[tool.setuptools.package-data]
+macie_plus_plus = ["ml/models/**/*", "ml/corpus/*"]
+webapp = ["templates/*", "static/**/*"]

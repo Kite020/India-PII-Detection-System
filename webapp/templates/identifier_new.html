@@ -1,0 +1,16 @@
+{% extends "base.html" %}{% block title %}Add identifier{% endblock %}{% block body %}
+<div class="crumbs"><a href="{{ url_for('main.identifiers') }}">Managed identifiers</a> › New</div>
+<h1>Add a new identifier</h1><p class="sub">Give examples (synthetic or anonymised – never real people's data). The model is extended with this class without retraining from scratch and without forgetting existing identifiers.</p>
+<div class="card"><div class="bd"><div class="row"><span class="muted">Start from a preset:</span>{% for p in presets %}<a class="btn sm" href="{{ url_for('main.identifier_new', preset=p) }}">{{ p }}</a>{% endfor %}</div></div></div>
+<form method="post" class="card"><input type="hidden" name="csrf_token" value="{{ csrf_token }}"><div class="bd">
+<div class="grid g2"><div><label class="f">Key <span class="hint">A–Z, 0–9, _</span></label><input type="text" name="key" value="{{ form.get('key','') }}" required placeholder="EMPLOYEE_ID"></div>
+<div><label class="f">Display name</label><input type="text" name="label" value="{{ form.get('label','') }}" placeholder="Employee ID"></div></div>
+<label class="f">Description</label><input type="text" name="description" value="{{ form.get('description','') }}">
+<label class="f">Example values <span class="hint">one per line, at least 5 (20+ gives better accuracy)</span></label><textarea id="examples" name="examples" required>{{ form.get('examples','') }}</textarea>
+<label class="f">Context keywords <span class="hint">comma separated words that usually appear near the value</span></label><input type="text" name="keywords" value="{{ form.get('keywords','') }}" placeholder="employee id, emp no, staff code">
+<label class="f">Regex <span class="hint">optional – leave empty to infer from the examples</span></label><input type="text" name="regex" value="{{ form.get('regex','') }}" class="mono">
+<div class="row" style="margin-top:6px"><button type="button" class="btn sm" id="preview-btn" data-url="{{ url_for('main.preview_regex') }}">Preview inferred regex</button><span class="mono" id="preview-out"></span></div>
+<label class="f">Checksum <span class="hint">optional integrity check</span></label><select name="checksum"><option value="">none</option><option value="luhn" {{ 'selected' if form.get('checksum')=='luhn' }}>Luhn</option><option value="verhoeff" {{ 'selected' if form.get('checksum')=='verhoeff' }}>Verhoeff</option></select>
+<label class="f">Look-alike values that are NOT this identifier <span class="hint">optional, one per line – sharpens the boundary</span></label><textarea name="negatives" style="min-height:70px">{{ form.get('negatives','') }}</textarea>
+<label style="display:block;margin-top:10px"><input type="checkbox" name="force" value="1"> promote even if an old identifier drops in accuracy (not recommended)</label>
+</div><div class="hd" style="border-top:1px solid var(--line);border-bottom:0"><span class="right"></span><button class="btn pri">Learn identifier</button></div></form>{% endblock %}

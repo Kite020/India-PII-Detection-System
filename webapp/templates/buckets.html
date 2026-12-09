@@ -1,0 +1,13 @@
+{% extends "base.html" %}{% block title %}S3 buckets{% endblock %}{% block body %}
+<h1>S3 buckets</h1><p class="sub">Upload your data to a bucket, then select the bucket in a classification job.</p>
+{% if error %}<div class="flash error">{{ error }}</div>{% endif %}
+<div class="card"><div class="hd"><h2>Buckets ({{ buckets|length }})</h2>
+<form method="post" action="{{ url_for('main.bucket_create') }}" class="row"><input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+<input type="text" name="name" placeholder="new-bucket-name" style="width:220px" required><button class="btn pri">Create bucket</button></form></div>
+<div class="bd flush"><table><thead><tr><th>Name</th><th>Region</th><th>Created</th><th>Findings</th><th>Last scanned</th><th></th></tr></thead><tbody>
+{% for b in buckets %}<tr><td><a href="{{ url_for('main.bucket_detail', name=b.name) }}"><b>{{ b.name }}</b></a></td><td>{{ b.region or '-' }}</td><td>{{ b.created|dt }}</td>
+<td>{% set s = stats.get(b.name) %}{% if s %}{{ s.n }} <span class="badge b-HIGH">{{ s.h or 0 }} high</span>{% else %}<span class="muted">-</span>{% endif %}</td>
+<td>{{ (last.get(b.name).at if last.get(b.name) else None)|dt }}</td>
+<td class="nowrap"><a class="btn sm pri" href="{{ url_for('main.job_new', bucket=b.name) }}">Scan</a></td></tr>
+{% else %}<tr><td colspan="6" class="muted">No buckets. Create one above, then upload files or folders into it.</td></tr>{% endfor %}</tbody></table></div></div>
+{% endblock %}

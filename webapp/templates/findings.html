@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% block title %}Findings{% endblock %}{% block body %}
+<h1>Findings</h1><p class="sub">All sensitive-data findings across jobs (values are always masked).</p>
+<form method="get" class="card"><div class="bd row"><select name="type" style="width:180px"><option value="">All identifiers</option>{% for t in types %}<option {{ 'selected' if f.get('type')==t }}>{{ t }}</option>{% endfor %}</select>
+<select name="confidence" style="width:150px"><option value="">All severities</option>{% for c in ('HIGH','MEDIUM','LOW') %}<option {{ 'selected' if f.get('confidence')==c }}>{{ c }}</option>{% endfor %}</select>
+<select name="bucket" style="width:220px"><option value="">All buckets</option>{% for b in buckets %}<option {{ 'selected' if f.get('bucket')==b }}>{{ b }}</option>{% endfor %}</select><button class="btn pri">Filter</button></div></form>
+<div class="card"><div class="bd flush"><table><thead><tr><th>Severity</th><th>Identifier</th><th>Value</th><th>Location</th><th>Job</th><th>Why</th></tr></thead><tbody>
+{% for r in rows %}<tr><td><span class="badge b-{{ r.confidence }}">{{ r.confidence }}</span></td><td>{{ r.label }}</td><td class="mono">{{ r.value_masked }}</td><td class="mono">{{ r.bucket }}/{{ r.doc_name }}</td>
+<td><a href="{{ url_for('main.job_detail', job_id=r.job_id) }}">{{ r.job_name }}</a></td><td class="muted">{{ r.reason }}</td></tr>{% else %}<tr><td colspan="6" class="muted">No findings.</td></tr>{% endfor %}</tbody></table></div></div>{% endblock %}

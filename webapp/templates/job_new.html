@@ -1,0 +1,22 @@
+{% extends "base.html" %}{% block title %}Create job{% endblock %}{% block body %}
+<h1>Create classification job</h1><p class="sub">Select S3 buckets, scope the scan, choose identifiers, review and run.</p>
+<div class="steps"><span>1 · Select buckets</span><span>2 · Scope</span><span>3 · Identifiers</span><span>4 · Settings</span><span>5 · Review</span></div>
+<form id="wizard" method="post" class="card"><input type="hidden" name="csrf_token" value="{{ csrf_token }}"><div class="bd">
+<div class="step"><h2>Select S3 buckets</h2><table><thead><tr><th></th><th>Bucket</th><th>Region</th></tr></thead><tbody>
+{% for b in buckets %}<tr><td><input type="checkbox" name="bucket" value="{{ b.name }}" {{ 'checked' if b.name==preselect }}></td><td>{{ b.name }}</td><td>{{ b.region or '-' }}</td></tr>
+{% else %}<tr><td colspan="3" class="muted">No buckets found. <a href="{{ url_for('main.buckets') }}">Create one</a> and upload data first.</td></tr>{% endfor %}</tbody></table></div>
+<div class="step"><h2>Refine scope</h2>
+<label class="f">Prefix <span class="hint">only when one bucket is selected, e.g. hr/</span></label><input type="text" name="prefix">
+<label class="f">Exclude prefixes <span class="hint">comma separated</span></label><input type="text" name="exclude" placeholder="logs/, tmp/">
+<label class="f">Only these extensions <span class="hint">comma separated; blank = all supported</span></label><input type="text" name="exts" placeholder="pdf, docx, csv">
+<label class="f">Sampling depth (% of objects)</label><input type="number" name="sampling" value="100" min="1" max="100">
+<label class="f">Max object size (MB)</label><input type="number" name="max_mb" value="50" min="1" max="500"></div>
+<div class="step"><div class="row"><h2 style="flex:1">Managed data identifiers</h2><a href="#" data-all="1">select all</a><a href="#" data-all="0">none</a></div>
+<table><tbody>{% for s in specs if s.active %}<tr><td><input type="checkbox" name="types" value="{{ s.key }}" checked></td><td><b>{{ s.label }}</b>{% if not s.builtin %} <span class="badge b-RUNNING">learned</span>{% endif %}<br><span class="muted">{{ s.description }}</span></td><td class="muted">{{ s.category }}</td></tr>{% endfor %}</tbody></table></div>
+<div class="step"><h2>Job settings</h2><label class="f">Job name</label><input type="text" name="name" value="Scan {{ preselect or 'buckets' }}">
+<label class="f">Description</label><input type="text" name="description">
+<label class="f">Detection mode</label><select name="mode"><option value="high_precision">High precision (report HIGH + MEDIUM)</option><option value="high_recall">High recall (also report LOW)</option></select></div>
+<div class="step"><h2>Review &amp; create</h2><div id="review"></div></div>
+</div><div class="hd" style="border-top:1px solid var(--line);border-bottom:0"><button type="button" class="btn" id="prev">Previous</button><span class="right"></span>
+<button type="button" class="btn pri" id="next">Next</button><button class="btn pri" id="submit">Submit job</button></div></form>
+{% endblock %}

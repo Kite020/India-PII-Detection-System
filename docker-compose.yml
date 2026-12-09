@@ -1,0 +1,9 @@
+services:
+  macie-pp:
+    build: .
+    ports: ["8000:8000"]
+    env_file: [.env]          # copy deploy/.env.example to .env
+    volumes: ["macie-data:/data"]
+    restart: unless-stopped
+volumes:
+  macie-data:

@@ -1,0 +1,20 @@
+{% extends "base.html" %}{% block title %}Learning {{ job.key }}{% endblock %}{% block body %}
+<div class="crumbs"><a href="{{ url_for('main.identifiers') }}">Managed identifiers</a> › learning {{ job.key }}</div>
+<div class="row"><h1>Learning {{ job.key }}</h1><span class="badge b-{{ job.status }}">{{ job.status }}</span></div>
+<div class="card" {% if job.status=='RUNNING' %}data-poll="{{ url_for('main.api_learn', learn_id=job.id) }}" data-kind="learn"{% endif %}><div class="hd"><h2>Training log</h2></div><div class="bd"><pre class="log" id="log">{{ job.log }}</pre></div></div>
+{% if job.error %}<div class="flash error">{{ job.error }}</div>{% endif %}
+{% if job.report and job.report.true_accuracy %}{% set t = job.report.true_accuracy %}{% set best = t.with_gliner or t.rules_and_classifier %}<div class="card"><div class="hd"><h2>True accuracy (held-out)</h2></div><div class="bd">
+<p><b>{{ '%.1f'|format(t.headline*100) }}%</b> recall on {{ t.n_heldout }} values the model never trained on (target {{ (t.target*100)|round|int }}%) — <b>{{ 'PASS' if t.passed else 'BELOW TARGET' }}</b>. <span class="muted">{{ t.measured_on }}. GLiNER: {{ 'used' if t.gliner_used else 'not installed / off' }}.</span></p>
+<table><thead><tr><th>File condition</th><th>Rules + classifier</th>{% if t.with_gliner %}<th>+ GLiNER</th>{% endif %}</tr></thead><tbody>
+{% for c,v in t.rules_and_classifier.recall.items() %}<tr><td>{{ c.replace('_',' ') }}{{ ' (not gated)' if c in ('sentence_bare','table_generic','table_headerless') }}</td><td>{{ '%.1f'|format(v*100) }}%</td>{% if t.with_gliner %}<td>{{ '%.1f'|format(t.with_gliner.recall[c]*100) }}%</td>{% endif %}</tr>{% endfor %}</tbody></table>
+{% set fp = best.false_positive %}<p><b>False alarms:</b> {{ '%.1f'|format(fp.mean*100) }}% of look-alike rows on average (worst: {{ fp.worst.replace('_',' ') }}, {{ '%.1f'|format(fp.max*100) }}%) — estimated precision <b>{{ '%.0f'|format(t.precision_estimate*100) }}%</b> if look-alikes were as common as real values. {{ 'OK' if t.fp_ok else 'TOO HIGH - not promoted' }}.</p>
+<h3>Per layout (A = letter, 9 = digit)</h3><table><thead><tr><th>Layout</th><th>Values</th><th>Named column</th><th>Keyword sentence</th></tr></thead><tbody>
+{% for l,v in best.layouts.items() %}<tr><td class="mono">{{ l }}</td><td>{{ v.n }}</td><td>{{ '%.0f'|format(v.table_named*100) }}%</td><td>{{ '%.0f'|format(v.sentence_keyword*100) }}%</td></tr>{% endfor %}</tbody></table>
+{% for a in t.advice %}<p class="flash error">{{ a }}</p>{% endfor %}</div></div>{% endif %}
+{% if job.report %}{% set r = job.report %}<div class="card"><div class="hd"><h2>Forgetting report</h2></div><div class="bd">
+<p><b>Decision:</b> {{ r.decision }} · new model <b>{{ r.version }}</b> {{ '(promoted)' if r.promoted else '(NOT promoted)' }} · {{ r.seconds }} s</p>
+<p>Old identifiers, macro recall: <b>{{ '%.3f'|format(r.old_macro_recall_before) if r.old_macro_recall_before is not none }}</b> → <b>{{ '%.3f'|format(r.old_macro_recall_after) if r.old_macro_recall_after is not none }}</b>
+(limit: drop ≤ {{ (r.max_drop_allowed*100)|round(1) }} pts). New identifier recall: {% for k,v in r.new_class_recall.items() %}<b>{{ k }} {{ '%.3f'|format(v) if v is not none }}</b>{% endfor %}</p>
+<table><thead><tr><th>Old class</th><th>Recall before</th><th>Recall after</th><th>Δ</th></tr></thead><tbody>
+{% for c,b in r.per_class_before.items() %}{% set a = r.per_class_after.get(c) %}<tr><td class="mono">{{ c }}</td><td>{{ '%.3f'|format(b) if b is not none else '-' }}</td><td>{{ '%.3f'|format(a) if a is not none else '-' }}</td><td>{{ '%+.3f'|format(a-b) if a is not none and b is not none else '' }}</td></tr>{% endfor %}</tbody></table></div></div>{% endif %}
+<a class="btn" href="{{ url_for('main.identifiers') }}">Back to identifiers</a>{% endblock %}

@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% block title %}Jobs{% endblock %}{% block body %}
+<div class="row"><h1>Jobs</h1><a class="btn pri right" href="{{ url_for('main.job_new') }}">Create job</a></div><p class="sub">Classification jobs inspect the objects of the buckets you select.</p>
+<div class="card"><div class="bd flush"><table><thead><tr><th>Name</th><th>Status</th><th>Scanned</th><th>Skipped</th><th>High</th><th>Medium</th><th>Low</th><th>Created</th></tr></thead><tbody>
+{% for j in jobs %}<tr><td><a href="{{ url_for('main.job_detail', job_id=j.id) }}">{{ j.name }}</a></td><td><span class="badge b-{{ j.status }}">{{ j.status }}</span></td>
+<td>{{ j.objects_scanned }}/{{ j.objects_total }}</td><td>{{ j.objects_skipped }}</td><td>{{ j.findings_high }}</td><td>{{ j.findings_medium }}</td><td>{{ j.findings_low }}</td><td>{{ j.created_at|dt }}</td></tr>
+{% else %}<tr><td colspan="9" class="muted">No jobs yet.</td></tr>{% endfor %}</tbody></table></div></div>{% endblock %}

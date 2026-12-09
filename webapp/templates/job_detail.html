@@ -1,0 +1,30 @@
+{% extends "base.html" %}{% block title %}{{ job.name }}{% endblock %}{% block body %}
+<div class="crumbs"><a href="{{ url_for('main.jobs') }}">Jobs</a> › {{ job.id }}</div>
+<div class="row"><h1>{{ job.name }}</h1><span id="status" class="badge b-{{ job.status }}">{{ job.status }}</span>
+<div class="right row">{% if job.status in ('RUNNING','QUEUED') %}<form method="post" action="{{ url_for('main.job_cancel', job_id=job.id) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token }}"><button class="btn danger">Cancel job</button></form>{% else %}
+<a class="btn" href="{{ url_for('main.job_download', job_id=job.id, fmt='json') }}">Download JSON</a><a class="btn" href="{{ url_for('main.job_download', job_id=job.id, fmt='csv') }}">Download CSV</a>{% endif %}</div></div>
+<p class="sub">{{ job.description }} Created {{ job.created_at|dt }} · mode {{ job.mode }} · model {{ job.model_version or '-' }} · storage {{ job.backend }}</p>
+{% if job.error %}<div class="flash error">{{ job.error }}</div>{% endif %}
+<div class="card" {% if job.status in ('RUNNING','QUEUED') %}data-poll="{{ url_for('main.api_job', job_id=job.id) }}" data-kind="job"{% endif %}><div class="bd">
+{% set pct = (100*(job.objects_scanned+job.objects_skipped)/job.objects_total)|round|int if job.objects_total else (100 if job.status=='COMPLETE' else 0) %}
+<div class="row"><b id="pct">{{ pct }}%</b><div class="bar" style="flex:1"><i id="pbar" style="width:{{ pct }}%"></i></div></div>
+<div class="muted mono" id="cur" style="margin-top:6px">{{ job.current_object or '' }}</div></div></div>
+<div class="grid g4">
+<div class="card"><div class="bd kpi"><div class="n" id="objects_scanned">{{ job.objects_scanned }}</div><div class="l">Objects scanned</div></div></div>
+<div class="card"><div class="bd kpi"><div class="n" id="objects_skipped">{{ job.objects_skipped }}</div><div class="l">Skipped (coverage gaps)</div></div></div>
+<div class="card"><div class="bd kpi"><div class="n" style="color:var(--red)" id="findings_high">{{ job.findings_high }}</div><div class="l">High</div></div></div>
+<div class="card"><div class="bd kpi"><div class="n"><span style="color:#e07b00" id="findings_medium">{{ job.findings_medium }}</span> / <span id="findings_low">{{ job.findings_low }}</span></div><div class="l">Medium / Low</div></div></div></div>
+<div class="card"><div class="hd"><h2>Findings by identifier</h2></div><div class="bd flush"><table><thead><tr><th>Identifier</th><th>Total</th><th>High</th><th>Medium</th><th>Low</th><th>Objects affected</th></tr></thead><tbody id="by-type">
+{% for t in by_type %}<tr><td><b>{{ t.label }}</b> <span class="muted mono">{{ t.type }}</span></td><td><b>{{ t.total }}</b></td><td>{{ t.high }}</td><td>{{ t.medium }}</td><td>{{ t.low }}</td><td>{{ t.objects }}</td></tr>
+{% else %}<tr><td colspan="6" class="muted">No sensitive data found{% if job.status in ('RUNNING','QUEUED') %} yet{% endif %}.</td></tr>{% endfor %}</tbody></table></div></div>
+<div class="card"><div class="hd"><h2>Buckets</h2></div><div class="bd flush"><table><thead><tr><th>Bucket</th><th>Prefix</th><th>Objects</th><th>Scanned</th><th>Skipped</th><th>High</th><th>Medium</th><th>Low</th></tr></thead><tbody>
+{% for b in buckets %}<tr><td>{{ b.bucket }}</td><td class="mono">{{ b.prefix or '/' }}</td><td>{{ b.objects_total }}</td><td>{{ b.objects_scanned }}</td><td>{{ b.objects_skipped }}</td><td>{{ b.findings_high }}</td><td>{{ b.findings_medium }}</td><td>{{ b.findings_low }}</td></tr>{% endfor %}</tbody></table></div></div>
+<div class="card"><div class="hd"><h2>Findings ({{ findings|length }})</h2></div><div class="bd flush"><table><thead><tr><th>Severity</th><th>Identifier</th><th>Value (masked)</th><th>Object</th><th>Evidence</th><th>Redacted</th></tr></thead><tbody>
+{% for f in findings %}<tr><td><span class="badge b-{{ f.confidence }}">{{ f.confidence }}</span></td><td>{{ f.label }}</td><td class="mono">{{ f.value_masked }}</td>
+<td class="mono">{{ f.bucket }}/{{ f.doc_name }}</td><td class="muted">{{ f.reason }}</td>
+<td class="nowrap">{% if f.redacted_base %}<a href="{{ url_for('main.job_redacted', job_id=job.id, base=f.redacted_base, kind='html') }}" target="_blank">html</a> · <a href="{{ url_for('main.job_redacted', job_id=job.id, base=f.redacted_base, kind='txt') }}" target="_blank">txt</a>{% endif %}</td></tr>
+{% else %}<tr><td colspan="6" class="muted">No sensitive data found{% if job.status in ('RUNNING','QUEUED') %} yet{% endif %}.</td></tr>{% endfor %}</tbody></table></div></div>
+{% if skipped %}<div class="card"><div class="hd"><h2>Coverage gaps – objects NOT inspected ({{ skipped|length }})</h2></div><div class="bd">
+<p class="muted">{% for r,n in reasons.items() %}<span class="badge b-skipped">{{ n }}</span> {{ r }} &nbsp; {% endfor %}</p></div><div class="bd flush"><table><thead><tr><th>Bucket</th><th>Object</th><th>Reason</th></tr></thead><tbody>
+{% for s in skipped %}<tr><td>{{ s.bucket }}</td><td class="mono">{{ s.object_key }}</td><td>{{ s.reason }}</td></tr>{% endfor %}</tbody></table></div></div>{% endif %}
+{% endblock %}

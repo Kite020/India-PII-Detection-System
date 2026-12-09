@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% block title %}Model{% endblock %}{% block body %}
+<h1>Model &amp; versions</h1><p class="sub">Every learning session creates a new immutable version. Roll back at any time.</p>
+<div class="card"><div class="hd"><h2>Active model: {{ status.version }}</h2></div><div class="bd"><b>Classes ({{ status.classes|length }}):</b> <span class="mono">{{ status.classes|join(', ') }}</span><br><span class="muted">Replay memory: {{ status.memory_samples }} exemplars</span></div></div>
+<div class="card"><div class="hd"><h2>Versions</h2></div><div class="bd flush"><table><thead><tr><th>Version</th><th>Created</th><th>Note</th><th>Classes</th><th></th></tr></thead><tbody>
+{% for v in status.versions|reverse %}<tr><td class="mono">{{ v.version }}</td><td>{{ v.created_at|dt }}</td><td>{{ v.note }}</td><td>{{ (v.classes|length) }}</td>
+<td>{% if v.version==status.version %}<span class="badge b-ok">active</span>{% else %}<form method="post" action="{{ url_for('main.model_activate') }}"><input type="hidden" name="csrf_token" value="{{ csrf_token }}"><input type="hidden" name="version" value="{{ v.version }}"><button class="btn sm">Activate</button></form>{% endif %}</td></tr>{% endfor %}</tbody></table></div></div>
+{% if cil %}<div class="card"><div class="hd"><h2>Class-incremental benchmark</h2></div><div class="bd"><pre class="mono" style="white-space:pre-wrap">{{ cil }}</pre></div></div>{% endif %}
+{% endblock %}

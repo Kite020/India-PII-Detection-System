@@ -1,0 +1,1500 @@
+{
+  "aggregate": {
+    "finetune": {
+      "avg_incremental_macro_recall": {
+        "mean": 0.40778583168967786,
+        "std": 0.02298690554459787
+      },
+      "final_macro_recall": {
+        "mean": 0.14301775147928994,
+        "std": 0.008856015779092702
+      },
+      "final_recall_on_original_8": {
+        "mean": 0.06899038461538462,
+        "std": 0.0042467948717948775
+      },
+      "original_8_recall_at_start": {
+        "mean": 0.8560737179487179,
+        "std": 0.0044391025641025705
+      },
+      "forgetting": {
+        "mean": 0.7812637362637362,
+        "std": 0.005384615384615488
+      },
+      "final_background_fpr": {
+        "mean": 0.02102272727272727,
+        "std": 0.005113636363636364
+      }
+    },
+    "lwf": {
+      "avg_incremental_macro_recall": {
+        "mean": 0.30991962524654826,
+        "std": 0.0007904339250493221
+      },
+      "final_macro_recall": {
+        "mean": 0.1120216962524655,
+        "std": 0.008826429980276142
+      },
+      "final_recall_on_original_8": {
+        "mean": 0.002403846153846154,
+        "std": 0.002403846153846154
+      },
+      "original_8_recall_at_start": {
+        "mean": 0.8560737179487179,
+        "std": 0.0044391025641025705
+      },
+      "forgetting": {
+        "mean": 0.8101556776556776,
+        "std": 0.0002472527472527908
+      },
+      "final_background_fpr": {
+        "mean": 0.03693181818181818,
+        "std": 0.0005681818181818184
+      }
+    },
+    "replay": {
+      "avg_incremental_macro_recall": {
+        "mean": 0.9059102016217401,
+        "std": 0.004427953101030058
+      },
+      "final_macro_recall": {
+        "mean": 0.9068737672583828,
+        "std": 0.003875739644970455
+      },
+      "final_recall_on_original_8": {
+        "mean": 0.9325641025641026,
+        "std": 0.011858974358974317
+      },
+      "original_8_recall_at_start": {
+        "mean": 0.8560737179487179,
+        "std": 0.0044391025641025705
+      },
+      "forgetting": {
+        "mean": 0.01389194139194139,
+        "std": 0.005943223443223452
+      },
+      "final_background_fpr": {
+        "mean": 0.30625,
+        "std": 0.0028409090909090884
+      }
+    },
+    "ours": {
+      "avg_incremental_macro_recall": {
+        "mean": 0.903997808459347,
+        "std": 0.00687935568704795
+      },
+      "final_macro_recall": {
+        "mean": 0.9253353057199212,
+        "std": 0.011291913214990068
+      },
+      "final_recall_on_original_8": {
+        "mean": 0.942451923076923,
+        "std": 0.018701923076923033
+      },
+      "original_8_recall_at_start": {
+        "mean": 0.8560737179487179,
+        "std": 0.0044391025641025705
+      },
+      "forgetting": {
+        "mean": -0.022234432234432243,
+        "std": 0.002087912087912076
+      },
+      "final_background_fpr": {
+        "mean": 0.35,
+        "std": 0.03181818181818183
+      }
+    },
+    "joint": {
+      "avg_incremental_macro_recall": {
+        "mean": 0.8443147600262986,
+        "std": 0.013882369055445987
+      },
+      "final_macro_recall": {
+        "mean": 0.8664891518737674,
+        "std": 0.00810650887573966
+      },
+      "final_recall_on_original_8": {
+        "mean": 0.889647435897436,
+        "std": 0.005256410256410271
+      },
+      "original_8_recall_at_start": {
+        "mean": 0.8560737179487179,
+        "std": 0.0044391025641025705
+      },
+      "forgetting": {
+        "mean": -0.01460622710622712,
+        "std": 0.0013644688644688643
+      },
+      "final_background_fpr": {
+        "mean": 0.15056818181818182,
+        "std": 0.008522727272727265
+      }
+    }
+  },
+  "runs": [
+    {
+      "finetune": {
+        "history": [
+          {
+            "session": 0,
+            "classes": [
+              "AADHAAR",
+              "PAN",
+              "GSTIN",
+              "IFSC",
+              "DRIVING_LICENCE",
+              "VOTER_ID",
+              "PASSPORT",
+              "UAN"
+            ],
+            "recall": {
+              "AADHAAR": 0.82,
+              "PAN": 0.8846153846153846,
+              "GSTIN": 1.0,
+              "IFSC": 0.9230769230769231,
+              "DRIVING_LICENCE": 0.7692307692307693,
+              "VOTER_ID": 0.8076923076923077,
+              "PASSPORT": 0.8333333333333334,
+              "UAN": 0.8461538461538461
+            },
+            "macro_recall": 0.8605128205128205,
+            "none_fpr": 0.09090909090909091,
+            "accuracy": 0.8853102906520032
+          },
+          {
+            "session": 1,
+            "classes": [
+              "AADHAAR",
+              "PAN",
+              "GSTIN",
+              "IFSC",
+              "DRIVING_LICENCE",
+              "VOTER_ID",
+              "PASSPORT",
+              "UAN",
+              "TAN",
+              "VEHICLE_REG"
+            ],
+            "recall": {
+              "AADHAAR": 0.38,
+              "PAN": 0.3333333333333333,
+              "GSTIN": 0.98,
+              "IFSC": 0.7307692307692307,
+              "DRIVING_LICENCE": 0.6923076923076923,
+              "VOTER_ID": 0.7307692307692307,
+              "PASSPORT": 0.7564102564102564,
+              "UAN": 0.4358974358974359,
+              "TAN": 0.8589743589743589,
+              "VEHICLE_REG": 0.8589743589743589
+            },
+            "macro_recall": 0.6757435897435896,
+            "none_fpr": 0.08811188811188811,
+            "accuracy": 0.7855750487329435
+          },
+          {
+            "session": 2,
+            "classes": [
+              "AADHAAR",
+              "PAN",
+              "GSTIN",
+              "IFSC",
+              "DRIVING_LICENCE",
+              "VOTER_ID",
+              "PASSPORT",
+              "UAN",
+              "TAN",
+              "VEHICLE_REG",
+              "INDIAN_MOBILE",
+              "UPI_ID"
+            ],
+            "recall": {
+              "AADHAAR": 0.09,
+              "PAN": 0.41025641025641024,
+              "GSTIN": 0.73,
+              "IFSC": 0.20512820512820512,
+              "DRIVING_LICENCE": 0.3076923076923077,
+              "VOTER_ID": 0.5512820512820513,
+              "PASSPORT": 0.2692307692307692,
+              "UAN": 0.20512820512820512,
+              "TAN": 0.41025641025641024,
+              "VEHICLE_REG": 0.6923076923076923,
+              "INDIAN_MOBILE": 0.8205128205128205,
+              "UPI_ID": 0.8846153846153846
+            },
+            "macro_recall": 0.46470085470085465,
+            "none_fpr": 0.08121212121212121,
+            "accuracy": 0.6709141274238227
+          },
+          {
+            "session": 3,
+            "classes": [
+              "AADHAAR",
+              "PAN",
+              "GSTIN",
+              "IFSC",
+              "DRIVING_LICENCE",
+              "VOTER_ID",
+              "PASSPORT",
+              "UAN",
+              "TAN",
+              "VEHICLE_REG",
+              "INDIAN_MOBILE",
+              "UPI_ID",
+              "CREDIT_CARD"
+            ],
+            "recall": {
+              "AADHAAR": 0.0,
+              "PAN": 0.01282051282051282,
+              "GSTIN": 0.15,
+              "IFSC": 0.01282051282051282,
+              "DRIVING_LICENCE": 0.02564102564102564,
+              "VOTER_ID": 0.14102564102564102,
+              "PASSPORT": 0.20512820512820512,
+              "UAN": 0.038461538461538464,
+              "TAN": 0.0,
+              "VEHICLE_REG": 0.038461538461538464,
+              "INDIAN_MOBILE": 0.20512820512820512,
+              "UPI_ID": 0.2948717948717949,
+              "CREDIT_CARD": 0.85
+            },
+            "macro_recall": 0.15187376725838264,
+            "none_fpr": 0.026136363636363635,
+            "accuracy": 0.5270408163265307
+          }
+        ],
+        "avg_incremental_macro_recall": 0.4307727372342757,
+        "final_macro_recall": 0.15187376725838264,
+        "final_recall_on_original_8": 0.07323717948717949,
+        "original_8_recall_at_start": 0.8605128205128205,
+        "forgetting": 0.7758791208791208,
+        "final_background_fpr": 0.026136363636363635
+      },
+      "lwf": {
+        "history": [
+          {
+            "session": 0,
+            "classes": [
+              "AADHAAR",
+              "PAN",
+              "GSTIN",
+              "IFSC",
+              "DRIVING_LICENCE",
+              "VOTER_ID",
+              "PASSPORT",
+              "UAN"
+            ],
+            "recall": {
+              "AADHAAR": 0.82,
+              "PAN": 0.8846153846153846,
+              "GSTIN": 1.0,
+              "IFSC": 0.9230769230769231,
+              "DRIVING_LICENCE": 0.7692307692307693,
+              "VOTER_ID": 0.8076923076923077,
+              "PASSPORT": 0.8333333333333334,
+              "UAN": 0.8461538461538461
+            },
+            "macro_recall": 0.8605128205128205,
+            "none_fpr": 0.09090909090909091,
+            "accuracy": 0.8853102906520032
+          },
+          {
+            "session": 1,
+            "classes": [
+              "AADHAAR",
+              "PAN",
+              "GSTIN",
+              "IFSC",
+              "DRIVING_LICENCE",
+              "VOTER_ID",
+              "PASSPORT",
+              "UAN",
+              "TAN",
+              "VEHICLE_REG"
+            ],
+            "recall": {
+              "AADHAAR": 0.52,
+              "PAN": 0.3717948717948718,
+              "GSTIN": 0.72,
+              "IFSC": 0.5128205128205128,
+              "DRIVING_LICENCE": 0.5769230769230769,
+              "VOTER_ID": 0.6282051282051282,
+              "PASSPORT": 0.6794871794871795,
+              "UAN": 0.5512820512820513,
+              "TAN": 0.8333333333333334,
+              "VEHICLE_REG": 0.8205128205128205
+            },
+            "macro_recall": 0.6214358974358973,
+            "none_fpr": 0.07692307692307693,
+            "accuracy": 0.7615334632878492
+          },
+          {
+            "session": 2,
+            "classes": [
+              "AADHAAR",
+              "PAN",
+              "GSTIN",
+              "IFSC",
+              "DRIVING_LICENCE",
+              "VOTER_ID",
+              "PASSPORT",
+              "UAN",
+              "TAN",
+              "VEHICLE_REG",
+              "INDIAN_MOBILE",
+              "UPI_ID"
+            ],
+            "recall": {
+              "AADHAAR": 0.01,
+              "PAN": 0.0,
+              "GSTIN": 0.0,
+              "IFSC": 0.0,
+              "DRIVING_LICENCE": 0.05128205128205128,
+              "VOTER_ID": 0.10256410256410256,
+              "PASSPORT": 0.08974358974358974,
+              "UAN": 0.10256410256410256,
+              "TAN": 0.24358974358974358,
+              "VEHICLE_REG": 0.21794871794871795,
+              "INDIAN_MOBILE": 0.7692307692307693,
+              "UPI_ID": 0.8461538461538461
+            },
+            "macro_recall": 0.20275641025641025,
+            "none_fpr": 0.08606060606060606,
+            "accuracy": 0.5229916897506925
+          },
+          {
+            "session": 3,
+            "classes": [
+              "AADHAAR",
+              "PAN",
+              "GSTIN",
+              "IFSC",
+              "DRIVING_LICENCE",
+              "VOTER_ID",
+              "PASSPORT",
+              "UAN",
+              "TAN",
+              "VEHICLE_REG",
+              "INDIAN_MOBILE",
+              "UPI_ID",
+              "CREDIT_CARD"
+            ],
+            "recall": {
+              "AADHAAR": 0.0,
+              "PAN": 0.0,
+              "GSTIN": 0.0,
+              "IFSC": 0.0,
+              "DRIVING_LICENCE": 0.0,
+              "VOTER_ID": 0.0,
+              "PASSPORT": 0.0,
+              "UAN": 0.0,
+              "TAN": 0.0,
+              "VEHICLE_REG": 0.0,
+              "INDIAN_MOBILE": 0.1282051282051282,
+              "UPI_ID": 0.3333333333333333,
+              "CREDIT_CARD": 0.88
+            },
+            "macro_recall": 0.10319526627218935,
+            "none_fpr": 0.03636363636363636,
+            "accuracy": 0.4959183673469388
+          }
+        ],
+        "avg_incremental_macro_recall": 0.30912919132149896,
+        "final_macro_recall": 0.10319526627218935,
+        "final_recall_on_original_8": 0.0,
+        "original_8_recall_at_start": 0.8605128205128205,
+        "forgetting": 0.8104029304029304,
+        "final_background_fpr": 0.03636363636363636
+      },
+      "replay": {
+        "history": [
+          {
+            "session": 0,
+            "classes": [
+              "AADHAAR",
+              "PAN",
+              "GSTIN",
+              "IFSC",
+              "DRIVING_LICENCE",
+              "VOTER_ID",
+              "PASSPORT",
+              "UAN"
+            ],
+            "recall": {
+              "AADHAAR": 0.82,
+              "PAN": 0.8846153846153846,
+              "GSTIN": 1.0,
+              "IFSC": 0.9230769230769231,
+              "DRIVING_LICENCE": 0.7692307692307693,
+              "VOTER_ID": 0.8076923076923077,
+              "PASSPORT": 0.8333333333333334,
+              "UAN": 0.8461538461538461
+            },
+            "macro_recall": 0.8605128205128205,
+            "none_fpr": 0.09090909090909091,
+            "accuracy": 0.8853102906520032
+          },
+          {
+            "session": 1,
+            "classes": [
+              "AADHAAR",
+              "PAN",
+              "GSTIN",
+              "IFSC",
+              "DRIVING_LICENCE",
+              "VOTER_ID",
+              "PASSPORT",
+              "UAN",
+              "TAN",
+              "VEHICLE_REG"
+            ],
+            "recall": {
+              "AADHAAR": 0.88,
+              "PAN": 0.8846153846153846,
+              "GSTIN": 1.0,
+              "IFSC": 0.9487179487179487,
+              "DRIVING_LICENCE": 0.8846153846153846,
+              "VOTER_ID": 0.9230769230769231,
+              "PASSPORT": 0.8333333333333334,
+              "UAN": 0.8717948717948718,
+              "TAN": 0.8717948717948718,
+              "VEHICLE_REG": 0.8717948717948718
+            },
+            "macro_recall": 0.8969743589743591,
+            "none_fpr": 0.18181818181818182,
+            "accuracy": 0.8615984405458089
+          },
+          {
+            "session": 2,
+            "classes": [
+              "AADHAAR",
+              "PAN",
+              "GSTIN",
+              "IFSC",
+              "DRIVING_LICENCE",
+              "VOTER_ID",
+              "PASSPORT",
+              "UAN",
+              "TAN",
+              "VEHICLE_REG",
+              "INDIAN_MOBILE",
+              "UPI_ID"
+            ],
+            "recall": {
+              "AADHAAR": 0.9,
+              "PAN": 0.9487179487179487,
+              "GSTIN": 1.0,
+              "IFSC": 0.9615384615384616,
+              "DRIVING_LICENCE": 0.8974358974358975,
+              "VOTER_ID": 0.9487179487179487,
+              "PASSPORT": 0.8846153846153846,
+              "UAN": 0.8974358974358975,
+              "TAN": 0.9102564102564102,
+              "VEHICLE_REG": 0.9487179487179487,
+              "INDIAN_MOBILE": 0.8461538461538461,
+              "UPI_ID": 0.9358974358974359
+            },
+            "macro_recall": 0.9232905982905985,
+            "none_fpr": 0.26181818181818184,
+            "accuracy": 0.8393351800554016
+          },
+          {
+            "session": 3,
+            "classes": [
+              "AADHAAR",
+              "PAN",
+              "GSTIN",
+              "IFSC",
+              "DRIVING_LICENCE",
+              "VOTER_ID",
+              "PASSPORT",
+              "UAN",
+              "TAN",
+              "VEHICLE_REG",
+              "INDIAN_MOBILE",
+              "UPI_ID",
+              "CREDIT_CARD"
+            ],
+            "recall": {
+              "AADHAAR": 0.84,
+              "PAN": 0.9487179487179487,
+              "GSTIN": 1.0,
+              "IFSC": 0.9358974358974359,
+              "DRIVING_LICENCE": 0.9102564102564102,
+              "VOTER_ID": 0.8974358974358975,
+              "PASSPORT": 0.9102564102564102,
+              "UAN": 0.9230769230769231,
+              "TAN": 0.9615384615384616,
+              "VEHICLE_REG": 0.9358974358974359,
+              "INDIAN_MOBILE": 0.782051282051282,
+              "UPI_ID": 0.8846153846153846,
+              "CREDIT_CARD": 0.91
+            },
+            "macro_recall": 0.9107495069033532,
+            "none_fpr": 0.3090909090909091,
+            "accuracy": 0.8122448979591836
+          }
+        ],
+        "avg_incremental_macro_recall": 0.9103381547227701,
+        "final_macro_recall": 0.9107495069033532,
+        "final_recall_on_original_8": 0.9207051282051283,
+        "original_8_recall_at_start": 0.8605128205128205,
+        "forgetting": 0.00794871794871794,
+        "final_background_fpr": 0.3090909090909091
+      },
+      "ours": {
+        "history": [
+          {
+            "session": 0,
+            "classes": [
+              "AADHAAR",
+              "PAN",
+              "GSTIN",
+              "IFSC",
+              "DRIVING_LICENCE",
+              "VOTER_ID",
+              "PASSPORT",
+              "UAN"
+            ],
+            "recall": {
+              "AADHAAR": 0.82,
+              "PAN": 0.8846153846153846,
+              "GSTIN": 1.0,
+              "IFSC": 0.9230769230769231,
+              "DRIVING_LICENCE": 0.7692307692307693,
+              "VOTER_ID": 0.8076923076923077,
+              "PASSPORT": 0.8333333333333334,
+              "UAN": 0.8461538461538461
+            },
+            "macro_recall": 0.8605128205128205,
+            "none_fpr": 0.09090909090909091,
+            "accuracy": 0.8853102906520032
+          },
+          {
+            "session": 1,
+            "classes": [
+              "AADHAAR",
+              "PAN",
+              "GSTIN",
+              "IFSC",
+              "DRIVING_LICENCE",
+              "VOTER_ID",
+              "PASSPORT",
+              "UAN",
+              "TAN",
+              "VEHICLE_REG"
+            ],
+            "recall": {
+              "AADHAAR": 0.89,
+              "PAN": 0.8076923076923077,
+              "GSTIN": 1.0,
+              "IFSC": 0.9230769230769231,
+              "DRIVING_LICENCE": 0.8846153846153846,
+              "VOTER_ID": 0.9102564102564102,
+              "PASSPORT": 0.8333333333333334,
+              "UAN": 0.8846153846153846,
+              "TAN": 0.8461538461538461,
+              "VEHICLE_REG": 0.8846153846153846
+            },
+            "macro_recall": 0.8864358974358973,
+            "none_fpr": 0.18041958041958042,
+            "accuracy": 0.857050032488629
+          },
+          {
+            "session": 2,
+            "classes": [
+              "AADHAAR",
+              "PAN",
+              "GSTIN",
+              "IFSC",
+              "DRIVING_LICENCE",
+              "VOTER_ID",
+              "PASSPORT",
+              "UAN",
+              "TAN",
+              "VEHICLE_REG",
+              "INDIAN_MOBILE",
+              "UPI_ID"
+            ],
+            "recall": {
+              "AADHAAR": 0.87,
+              "PAN": 0.8589743589743589,
+              "GSTIN": 1.0,
+              "IFSC": 0.9358974358974359,
+              "DRIVING_LICENCE": 0.8846153846153846,
+              "VOTER_ID": 0.9487179487179487,
+              "PASSPORT": 0.8846153846153846,
+              "UAN": 0.8461538461538461,
+              "TAN": 0.8461538461538461,
+              "VEHICLE_REG": 0.9230769230769231,
+              "INDIAN_MOBILE": 0.8076923076923077,
+              "UPI_ID": 0.8846153846153846
+            },
+            "macro_recall": 0.8908760683760685,
+            "none_fpr": 0.2727272727272727,
+            "accuracy": 0.817174515235457
+          },
+          {
+            "session": 3,
+            "classes": [
+              "AADHAAR",
+              "PAN",
+              "GSTIN",
+              "IFSC",
+              "DRIVING_LICENCE",
+              "VOTER_ID",
+              "PASSPORT",
+              "UAN",
+              "TAN",
+              "VEHICLE_REG",
+              "INDIAN_MOBILE",
+              "UPI_ID",
+              "CREDIT_CARD"
+            ],
+            "recall": {
+              "AADHAAR": 0.89,
+              "PAN": 0.8846153846153846,
+              "GSTIN": 1.0,
+              "IFSC": 0.9615384615384616,
+              "DRIVING_LICENCE": 0.9230769230769231,
+              "VOTER_ID": 0.9230769230769231,
+              "PASSPORT": 0.8974358974358975,
+              "UAN": 0.9102564102564102,
+              "TAN": 0.9102564102564102,
+              "VEHICLE_REG": 0.9230769230769231,
+              "INDIAN_MOBILE": 0.8333333333333334,
+              "UPI_ID": 0.9358974358974359,
+              "CREDIT_CARD": 0.89
+            },
+            "macro_recall": 0.9140433925049312,
+            "none_fpr": 0.3181818181818182,
+            "accuracy": 0.810204081632653
+          }
+        ],
+        "avg_incremental_macro_recall": 0.897118452772299,
+        "final_macro_recall": 0.9140433925049312,
+        "final_recall_on_original_8": 0.9237500000000001,
+        "original_8_recall_at_start": 0.8605128205128205,
+        "forgetting": -0.02014652014652017,
+        "final_background_fpr": 0.3181818181818182
+      },
+      "joint": {
+        "history": [
+          {
+            "session": 0,
+            "classes": [
+              "AADHAAR",
+              "PAN",
+              "GSTIN",
+              "IFSC",
+              "DRIVING_LICENCE",
+              "VOTER_ID",
+              "PASSPORT",
+              "UAN"
+            ],
+            "recall": {
+              "AADHAAR": 0.82,
+              "PAN": 0.8846153846153846,
+              "GSTIN": 1.0,
+              "IFSC": 0.9230769230769231,
+              "DRIVING_LICENCE": 0.7692307692307693,
+              "VOTER_ID": 0.8076923076923077,
+              "PASSPORT": 0.8333333333333334,
+              "UAN": 0.8461538461538461
+            },
+            "macro_recall": 0.8605128205128205,
+            "none_fpr": 0.09090909090909091,
+            "accuracy": 0.8853102906520032
+          },
+          {
+            "session": 1,
+            "classes": [
+              "AADHAAR",
+              "PAN",
+              "GSTIN",
+              "IFSC",
+              "DRIVING_LICENCE",
+              "VOTER_ID",
+              "PASSPORT",
+              "UAN",
+              "TAN",
+              "VEHICLE_REG"
+            ],
+            "recall": {
+              "AADHAAR": 0.81,
+              "PAN": 0.8717948717948718,
+              "GSTIN": 1.0,
+              "IFSC": 0.9230769230769231,
+              "DRIVING_LICENCE": 0.8076923076923077,
+              "VOTER_ID": 0.9230769230769231,
+              "PASSPORT": 0.9102564102564102,
+              "UAN": 0.8974358974358975,
+              "TAN": 0.7435897435897436,
+              "VEHICLE_REG": 0.8846153846153846
+            },
+            "macro_recall": 0.8771538461538462,
+            "none_fpr": 0.07692307692307693,
+            "accuracy": 0.8992852501624431
+          },
+          {
+            "session": 2,
+            "classes": [
+              "AADHAAR",
+              "PAN",
+              "GSTIN",
+              "IFSC",
+              "DRIVING_LICENCE",
+              "VOTER_ID",
+              "PASSPORT",
+              "UAN",
+              "TAN",
+              "VEHICLE_REG",
+              "INDIAN_MOBILE",
+              "UPI_ID"
+            ],
+            "recall": {
+              "AADHAAR": 0.81,
+              "PAN": 0.8076923076923077,
+              "GSTIN": 1.0,
+              "IFSC": 0.8717948717948718,
+              "DRIVING_LICENCE": 0.7692307692307693,
+              "VOTER_ID": 0.8846153846153846,
+              "PASSPORT": 0.7948717948717948,
+              "UAN": 0.7948717948717948,
+              "TAN": 0.8589743589743589,
+              "VEHICLE_REG": 0.8333333333333334,
+              "INDIAN_MOBILE": 0.6923076923076923,
+              "UPI_ID": 0.7564102564102564
+            },
+            "macro_recall": 0.8228418803418803,
+            "none_fpr": 0.11878787878787879,
+            "accuracy": 0.8515235457063712
+          },
+          {
+            "session": 3,
+            "classes": [
+              "AADHAAR",
+              "PAN",
+              "GSTIN",
+              "IFSC",
+              "DRIVING_LICENCE",
+              "VOTER_ID",
+              "PASSPORT",
+              "UAN",
+              "TAN",
+              "VEHICLE_REG",
+              "INDIAN_MOBILE",
+              "UPI_ID",
+              "CREDIT_CARD"
+            ],
+            "recall": {
+              "AADHAAR": 0.89,
+              "PAN": 0.8589743589743589,
+              "GSTIN": 1.0,
+              "IFSC": 0.9871794871794872,
+              "DRIVING_LICENCE": 0.8205128205128205,
+              "VOTER_ID": 0.8717948717948718,
+              "PASSPORT": 0.8461538461538461,
+              "UAN": 0.8846153846153846,
+              "TAN": 0.8846153846153846,
+              "VEHICLE_REG": 0.9230769230769231,
+              "INDIAN_MOBILE": 0.7051282051282052,
+              "UPI_ID": 0.8076923076923077,
+              "CREDIT_CARD": 0.89
+            },
+            "macro_recall": 0.874595660749507,
+            "none_fpr": 0.14204545454545456,
+            "accuracy": 0.8688775510204082
+          }
+        ],
+        "avg_incremental_macro_recall": 0.8581971290817445,
+        "final_macro_recall": 0.874595660749507,
+        "final_recall_on_original_8": 0.8949038461538462,
+        "original_8_recall_at_start": 0.8605128205128205,
+        "forgetting": -0.013241758241758257,
+        "final_background_fpr": 0.14204545454545456
+      }
+    },
+    {
+      "finetune": {
+        "history": [
+          {
+            "session": 0,
+            "classes": [
+              "AADHAAR",
+              "PAN",
+              "GSTIN",
+              "IFSC",
+              "DRIVING_LICENCE",
+              "VOTER_ID",
+              "PASSPORT",
+              "UAN"
+            ],
+            "recall": {
+              "AADHAAR": 0.89,
+              "PAN": 0.8589743589743589,
+              "GSTIN": 1.0,
+              "IFSC": 0.8333333333333334,
+              "DRIVING_LICENCE": 0.7435897435897436,
+              "VOTER_ID": 0.7948717948717948,
+              "PASSPORT": 0.8076923076923077,
+              "UAN": 0.8846153846153846
+            },
+            "macro_recall": 0.8516346153846154,
+            "none_fpr": 0.1140495867768595,
+            "accuracy": 0.8711704634721131
+          },
+          {
+            "session": 1,
+            "classes": [
+              "AADHAAR",
+              "PAN",
+              "GSTIN",
+              "IFSC",
+              "DRIVING_LICENCE",
+              "VOTER_ID",
+              "PASSPORT",
+              "UAN",
+              "TAN",
+              "VEHICLE_REG"
+            ],
+            "recall": {
+              "AADHAAR": 0.35,
+              "PAN": 0.28205128205128205,
+              "GSTIN": 1.0,
+              "IFSC": 0.782051282051282,
+              "DRIVING_LICENCE": 0.47435897435897434,
+              "VOTER_ID": 0.717948717948718,
+              "PASSPORT": 0.6794871794871795,
+              "UAN": 0.32051282051282054,
+              "TAN": 0.8076923076923077,
+              "VEHICLE_REG": 0.8974358974358975
+            },
+            "macro_recall": 0.6311538461538462,
+            "none_fpr": 0.07832167832167833,
+            "accuracy": 0.7673814165042235
+          },
+          {
+            "session": 2,
+            "classes": [
+              "AADHAAR",
+              "PAN",
+              "GSTIN",
+              "IFSC",
+              "DRIVING_LICENCE",
+              "VOTER_ID",
+              "PASSPORT",
+              "UAN",
+              "TAN",
+              "VEHICLE_REG",
+              "INDIAN_MOBILE",
+              "UPI_ID"
+            ],
+            "recall": {
+              "AADHAAR": 0.06,
+              "PAN": 0.08974358974358974,
+              "GSTIN": 0.75,
+              "IFSC": 0.23076923076923078,
+              "DRIVING_LICENCE": 0.11538461538461539,
+              "VOTER_ID": 0.38461538461538464,
+              "PASSPORT": 0.38461538461538464,
+              "UAN": 0.11538461538461539,
+              "TAN": 0.34615384615384615,
+              "VEHICLE_REG": 0.5256410256410257,
+              "INDIAN_MOBILE": 0.7307692307692307,
+              "UPI_ID": 0.9358974358974359
+            },
+            "macro_recall": 0.3890811965811966,
+            "none_fpr": 0.08848484848484849,
+            "accuracy": 0.6282548476454294
+          },
+          {
+            "session": 3,
+            "classes": [
+              "AADHAAR",
+              "PAN",
+              "GSTIN",
+              "IFSC",
+              "DRIVING_LICENCE",
+              "VOTER_ID",
+              "PASSPORT",
+              "UAN",
+              "TAN",
+              "VEHICLE_REG",
+              "INDIAN_MOBILE",
+              "UPI_ID",
+              "CREDIT_CARD"
+            ],
+            "recall": {
+              "AADHAAR": 0.0,
+              "PAN": 0.0,
+              "GSTIN": 0.3,
+              "IFSC": 0.02564102564102564,
+              "DRIVING_LICENCE": 0.0,
+              "VOTER_ID": 0.08974358974358974,
+              "PASSPORT": 0.10256410256410256,
+              "UAN": 0.0,
+              "TAN": 0.0,
+              "VEHICLE_REG": 0.01282051282051282,
+              "INDIAN_MOBILE": 0.20512820512820512,
+              "UPI_ID": 0.1282051282051282,
+              "CREDIT_CARD": 0.88
+            },
+            "macro_recall": 0.13416173570019724,
+            "none_fpr": 0.015909090909090907,
+            "accuracy": 0.5244897959183673
+          }
+        ],
+        "avg_incremental_macro_recall": 0.38479892614508,
+        "final_macro_recall": 0.13416173570019724,
+        "final_recall_on_original_8": 0.06474358974358974,
+        "original_8_recall_at_start": 0.8516346153846154,
+        "forgetting": 0.7866483516483518,
+        "final_background_fpr": 0.015909090909090907
+      },
+      "lwf": {
+        "history": [
+          {
+            "session": 0,
+            "classes": [
+              "AADHAAR",
+              "PAN",
+              "GSTIN",
+              "IFSC",
+              "DRIVING_LICENCE",
+              "VOTER_ID",
+              "PASSPORT",
+              "UAN"
+            ],
+            "recall": {
+              "AADHAAR": 0.89,
+              "PAN": 0.8589743589743589,
+              "GSTIN": 1.0,
+              "IFSC": 0.8333333333333334,
+              "DRIVING_LICENCE": 0.7435897435897436,
+              "VOTER_ID": 0.7948717948717948,
+              "PASSPORT": 0.8076923076923077,
+              "UAN": 0.8846153846153846
+            },
+            "macro_recall": 0.8516346153846154,
+            "none_fpr": 0.1140495867768595,
+            "accuracy": 0.8711704634721131
+          },
+          {
+            "session": 1,
+            "classes": [
+              "AADHAAR",
+              "PAN",
+              "GSTIN",
+              "IFSC",
+              "DRIVING_LICENCE",
+              "VOTER_ID",
+              "PASSPORT",
+              "UAN",
+              "TAN",
+              "VEHICLE_REG"
+            ],
+            "recall": {
+              "AADHAAR": 0.52,
+              "PAN": 0.1282051282051282,
+              "GSTIN": 0.48,
+              "IFSC": 0.6153846153846154,
+              "DRIVING_LICENCE": 0.44871794871794873,
+              "VOTER_ID": 0.6282051282051282,
+              "PASSPORT": 0.6923076923076923,
+              "UAN": 0.5769230769230769,
+              "TAN": 0.8461538461538461,
+              "VEHICLE_REG": 0.8846153846153846
+            },
+            "macro_recall": 0.582051282051282,
+            "none_fpr": 0.08811188811188811,
+            "accuracy": 0.732943469785575
+          },
+          {
+            "session": 2,
+            "classes": [
+              "AADHAAR",
+              "PAN",
+              "GSTIN",
+              "IFSC",
+              "DRIVING_LICENCE",
+              "VOTER_ID",
+              "PASSPORT",
+              "UAN",
+              "TAN",
+              "VEHICLE_REG",
+              "INDIAN_MOBILE",
+              "UPI_ID"
+            ],
+            "recall": {
+              "AADHAAR": 0.02,
+              "PAN": 0.0,
+              "GSTIN": 0.0,
+              "IFSC": 0.05128205128205128,
+              "DRIVING_LICENCE": 0.1282051282051282,
+              "VOTER_ID": 0.10256410256410256,
+              "PASSPORT": 0.16666666666666666,
+              "UAN": 0.15384615384615385,
+              "TAN": 0.11538461538461539,
+              "VEHICLE_REG": 0.3076923076923077,
+              "INDIAN_MOBILE": 0.7948717948717948,
+              "UPI_ID": 0.9102564102564102
+            },
+            "macro_recall": 0.2292307692307692,
+            "none_fpr": 0.10545454545454545,
+            "accuracy": 0.52797783933518
+          },
+          {
+            "session": 3,
+            "classes": [
+              "AADHAAR",
+              "PAN",
+              "GSTIN",
+              "IFSC",
+              "DRIVING_LICENCE",
+              "VOTER_ID",
+              "PASSPORT",
+              "UAN",
+              "TAN",
+              "VEHICLE_REG",
+              "INDIAN_MOBILE",
+              "UPI_ID",
+              "CREDIT_CARD"
+            ],
+            "recall": {
+              "AADHAAR": 0.0,
+              "PAN": 0.0,
+              "GSTIN": 0.0,
+              "IFSC": 0.0,
+              "DRIVING_LICENCE": 0.0,
+              "VOTER_ID": 0.0,
+              "PASSPORT": 0.0,
+              "UAN": 0.038461538461538464,
+              "TAN": 0.0,
+              "VEHICLE_REG": 0.0,
+              "INDIAN_MOBILE": 0.2564102564102564,
+              "UPI_ID": 0.34615384615384615,
+              "CREDIT_CARD": 0.93
+            },
+            "macro_recall": 0.12084812623274163,
+            "none_fpr": 0.0375,
+            "accuracy": 0.5051020408163265
+          }
+        ],
+        "avg_incremental_macro_recall": 0.3107100591715976,
+        "final_macro_recall": 0.12084812623274163,
+        "final_recall_on_original_8": 0.004807692307692308,
+        "original_8_recall_at_start": 0.8516346153846154,
+        "forgetting": 0.8099084249084249,
+        "final_background_fpr": 0.0375
+      },
+      "replay": {
+        "history": [
+          {
+            "session": 0,
+            "classes": [
+              "AADHAAR",
+              "PAN",
+              "GSTIN",
+              "IFSC",
+              "DRIVING_LICENCE",
+              "VOTER_ID",
+              "PASSPORT",
+              "UAN"
+            ],
+            "recall": {
+              "AADHAAR": 0.89,
+              "PAN": 0.8589743589743589,
+              "GSTIN": 1.0,
+              "IFSC": 0.8333333333333334,
+              "DRIVING_LICENCE": 0.7435897435897436,
+              "VOTER_ID": 0.7948717948717948,
+              "PASSPORT": 0.8076923076923077,
+              "UAN": 0.8846153846153846
+            },
+            "macro_recall": 0.8516346153846154,
+            "none_fpr": 0.1140495867768595,
+            "accuracy": 0.8711704634721131
+          },
+          {
+            "session": 1,
+            "classes": [
+              "AADHAAR",
+              "PAN",
+              "GSTIN",
+              "IFSC",
+              "DRIVING_LICENCE",
+              "VOTER_ID",
+              "PASSPORT",
+              "UAN",
+              "TAN",
+              "VEHICLE_REG"
+            ],
+            "recall": {
+              "AADHAAR": 0.91,
+              "PAN": 0.9358974358974359,
+              "GSTIN": 1.0,
+              "IFSC": 0.9487179487179487,
+              "DRIVING_LICENCE": 0.8974358974358975,
+              "VOTER_ID": 0.9102564102564102,
+              "PASSPORT": 0.8076923076923077,
+              "UAN": 0.8589743589743589,
+              "TAN": 0.782051282051282,
+              "VEHICLE_REG": 0.8717948717948718
+            },
+            "macro_recall": 0.8922820512820513,
+            "none_fpr": 0.18321678321678322,
+            "accuracy": 0.8589993502274204
+          },
+          {
+            "session": 2,
+            "classes": [
+              "AADHAAR",
+              "PAN",
+              "GSTIN",
+              "IFSC",
+              "DRIVING_LICENCE",
+              "VOTER_ID",
+              "PASSPORT",
+              "UAN",
+              "TAN",
+              "VEHICLE_REG",
+              "INDIAN_MOBILE",
+              "UPI_ID"
+            ],
+            "recall": {
+              "AADHAAR": 0.91,
+              "PAN": 0.9743589743589743,
+              "GSTIN": 1.0,
+              "IFSC": 0.9615384615384616,
+              "DRIVING_LICENCE": 0.9230769230769231,
+              "VOTER_ID": 0.9230769230769231,
+              "PASSPORT": 0.8333333333333334,
+              "UAN": 0.9230769230769231,
+              "TAN": 0.8205128205128205,
+              "VEHICLE_REG": 0.9358974358974359,
+              "INDIAN_MOBILE": 0.7564102564102564,
+              "UPI_ID": 0.9487179487179487
+            },
+            "macro_recall": 0.9091666666666667,
+            "none_fpr": 0.28606060606060607,
+            "accuracy": 0.8210526315789474
+          },
+          {
+            "session": 3,
+            "classes": [
+              "AADHAAR",
+              "PAN",
+              "GSTIN",
+              "IFSC",
+              "DRIVING_LICENCE",
+              "VOTER_ID",
+              "PASSPORT",
+              "UAN",
+              "TAN",
+              "VEHICLE_REG",
+              "INDIAN_MOBILE",
+              "UPI_ID",
+              "CREDIT_CARD"
+            ],
+            "recall": {
+              "AADHAAR": 0.94,
+              "PAN": 0.9743589743589743,
+              "GSTIN": 1.0,
+              "IFSC": 0.9615384615384616,
+              "DRIVING_LICENCE": 0.9615384615384616,
+              "VOTER_ID": 0.9358974358974359,
+              "PASSPORT": 0.8846153846153846,
+              "UAN": 0.8974358974358975,
+              "TAN": 0.782051282051282,
+              "VEHICLE_REG": 0.8076923076923077,
+              "INDIAN_MOBILE": 0.7435897435897436,
+              "UPI_ID": 0.9102564102564102,
+              "CREDIT_CARD": 0.94
+            },
+            "macro_recall": 0.9029980276134123,
+            "none_fpr": 0.3034090909090909,
+            "accuracy": 0.8122448979591836
+          }
+        ],
+        "avg_incremental_macro_recall": 0.90148224852071,
+        "final_macro_recall": 0.9029980276134123,
+        "final_recall_on_original_8": 0.9444230769230769,
+        "original_8_recall_at_start": 0.8516346153846154,
+        "forgetting": 0.019835164835164842,
+        "final_background_fpr": 0.3034090909090909
+      },
+      "ours": {
+        "history": [
+          {
+            "session": 0,
+            "classes": [
+              "AADHAAR",
+              "PAN",
+              "GSTIN",
+              "IFSC",
+              "DRIVING_LICENCE",
+              "VOTER_ID",
+              "PASSPORT",
+              "UAN"
+            ],
+            "recall": {
+              "AADHAAR": 0.89,
+              "PAN": 0.8589743589743589,
+              "GSTIN": 1.0,
+              "IFSC": 0.8333333333333334,
+              "DRIVING_LICENCE": 0.7435897435897436,
+              "VOTER_ID": 0.7948717948717948,
+              "PASSPORT": 0.8076923076923077,
+              "UAN": 0.8846153846153846
+            },
+            "macro_recall": 0.8516346153846154,
+            "none_fpr": 0.1140495867768595,
+            "accuracy": 0.8711704634721131
+          },
+          {
+            "session": 1,
+            "classes": [
+              "AADHAAR",
+              "PAN",
+              "GSTIN",
+              "IFSC",
+              "DRIVING_LICENCE",
+              "VOTER_ID",
+              "PASSPORT",
+              "UAN",
+              "TAN",
+              "VEHICLE_REG"
+            ],
+            "recall": {
+              "AADHAAR": 0.9,
+              "PAN": 0.8846153846153846,
+              "GSTIN": 1.0,
+              "IFSC": 0.9487179487179487,
+              "DRIVING_LICENCE": 0.8589743589743589,
+              "VOTER_ID": 0.8717948717948718,
+              "PASSPORT": 0.782051282051282,
+              "UAN": 0.8461538461538461,
+              "TAN": 0.8589743589743589,
+              "VEHICLE_REG": 0.9230769230769231
+            },
+            "macro_recall": 0.8874358974358973,
+            "none_fpr": 0.2,
+            "accuracy": 0.8486029889538661
+          },
+          {
+            "session": 2,
+            "classes": [
+              "AADHAAR",
+              "PAN",
+              "GSTIN",
+              "IFSC",
+              "DRIVING_LICENCE",
+              "VOTER_ID",
+              "PASSPORT",
+              "UAN",
+              "TAN",
+              "VEHICLE_REG",
+              "INDIAN_MOBILE",
+              "UPI_ID"
+            ],
+            "recall": {
+              "AADHAAR": 0.89,
+              "PAN": 0.9743589743589743,
+              "GSTIN": 1.0,
+              "IFSC": 0.9871794871794872,
+              "DRIVING_LICENCE": 0.8974358974358975,
+              "VOTER_ID": 0.8974358974358975,
+              "PASSPORT": 0.7948717948717948,
+              "UAN": 0.9615384615384616,
+              "TAN": 0.8333333333333334,
+              "VEHICLE_REG": 0.9230769230769231,
+              "INDIAN_MOBILE": 0.8333333333333334,
+              "UPI_ID": 0.9102564102564102
+            },
+            "macro_recall": 0.9085683760683761,
+            "none_fpr": 0.3187878787878788,
+            "accuracy": 0.8055401662049861
+          },
+          {
+            "session": 3,
+            "classes": [
+              "AADHAAR",
+              "PAN",
+              "GSTIN",
+              "IFSC",
+              "DRIVING_LICENCE",
+              "VOTER_ID",
+              "PASSPORT",
+              "UAN",
+              "TAN",
+              "VEHICLE_REG",
+              "INDIAN_MOBILE",
+              "UPI_ID",
+              "CREDIT_CARD"
+            ],
+            "recall": {
+              "AADHAAR": 0.92,
+              "PAN": 1.0,
+              "GSTIN": 1.0,
+              "IFSC": 0.9871794871794872,
+              "DRIVING_LICENCE": 0.9743589743589743,
+              "VOTER_ID": 0.9487179487179487,
+              "PASSPORT": 0.8717948717948718,
+              "UAN": 0.9871794871794872,
+              "TAN": 0.8974358974358975,
+              "VEHICLE_REG": 0.9102564102564102,
+              "INDIAN_MOBILE": 0.8333333333333334,
+              "UPI_ID": 0.9358974358974359,
+              "CREDIT_CARD": 0.91
+            },
+            "macro_recall": 0.9366272189349113,
+            "none_fpr": 0.38181818181818183,
+            "accuracy": 0.7938775510204081
+          }
+        ],
+        "avg_incremental_macro_recall": 0.9108771641463949,
+        "final_macro_recall": 0.9366272189349113,
+        "final_recall_on_original_8": 0.9611538461538461,
+        "original_8_recall_at_start": 0.8516346153846154,
+        "forgetting": -0.02432234432234432,
+        "final_background_fpr": 0.38181818181818183
+      },
+      "joint": {
+        "history": [
+          {
+            "session": 0,
+            "classes": [
+              "AADHAAR",
+              "PAN",
+              "GSTIN",
+              "IFSC",
+              "DRIVING_LICENCE",
+              "VOTER_ID",
+              "PASSPORT",
+              "UAN"
+            ],
+            "recall": {
+              "AADHAAR": 0.89,
+              "PAN": 0.8589743589743589,
+              "GSTIN": 1.0,
+              "IFSC": 0.8333333333333334,
+              "DRIVING_LICENCE": 0.7435897435897436,
+              "VOTER_ID": 0.7948717948717948,
+              "PASSPORT": 0.8076923076923077,
+              "UAN": 0.8846153846153846
+            },
+            "macro_recall": 0.8516346153846154,
+            "none_fpr": 0.1140495867768595,
+            "accuracy": 0.8711704634721131
+          },
+          {
+            "session": 1,
+            "classes": [
+              "AADHAAR",
+              "PAN",
+              "GSTIN",
+              "IFSC",
+              "DRIVING_LICENCE",
+              "VOTER_ID",
+              "PASSPORT",
+              "UAN",
+              "TAN",
+              "VEHICLE_REG"
+            ],
+            "recall": {
+              "AADHAAR": 0.78,
+              "PAN": 0.8461538461538461,
+              "GSTIN": 1.0,
+              "IFSC": 0.8974358974358975,
+              "DRIVING_LICENCE": 0.717948717948718,
+              "VOTER_ID": 0.8589743589743589,
+              "PASSPORT": 0.782051282051282,
+              "UAN": 0.7435897435897436,
+              "TAN": 0.7435897435897436,
+              "VEHICLE_REG": 0.782051282051282
+            },
+            "macro_recall": 0.8151794871794872,
+            "none_fpr": 0.1006993006993007,
+            "accuracy": 0.8564002599090318
+          },
+          {
+            "session": 2,
+            "classes": [
+              "AADHAAR",
+              "PAN",
+              "GSTIN",
+              "IFSC",
+              "DRIVING_LICENCE",
+              "VOTER_ID",
+              "PASSPORT",
+              "UAN",
+              "TAN",
+              "VEHICLE_REG",
+              "INDIAN_MOBILE",
+              "UPI_ID"
+            ],
+            "recall": {
+              "AADHAAR": 0.8,
+              "PAN": 0.8333333333333334,
+              "GSTIN": 1.0,
+              "IFSC": 0.8461538461538461,
+              "DRIVING_LICENCE": 0.8076923076923077,
+              "VOTER_ID": 0.8589743589743589,
+              "PASSPORT": 0.8076923076923077,
+              "UAN": 0.8974358974358975,
+              "TAN": 0.717948717948718,
+              "VEHICLE_REG": 0.7948717948717948,
+              "INDIAN_MOBILE": 0.6923076923076923,
+              "UPI_ID": 0.7564102564102564
+            },
+            "macro_recall": 0.8177350427350426,
+            "none_fpr": 0.10303030303030303,
+            "accuracy": 0.8559556786703602
+          },
+          {
+            "session": 3,
+            "classes": [
+              "AADHAAR",
+              "PAN",
+              "GSTIN",
+              "IFSC",
+              "DRIVING_LICENCE",
+              "VOTER_ID",
+              "PASSPORT",
+              "UAN",
+              "TAN",
+              "VEHICLE_REG",
+              "INDIAN_MOBILE",
+              "UPI_ID",
+              "CREDIT_CARD"
+            ],
+            "recall": {
+              "AADHAAR": 0.87,
+              "PAN": 0.8846153846153846,
+              "GSTIN": 1.0,
+              "IFSC": 0.8846153846153846,
+              "DRIVING_LICENCE": 0.8205128205128205,
+              "VOTER_ID": 0.8461538461538461,
+              "PASSPORT": 0.8333333333333334,
+              "UAN": 0.9358974358974359,
+              "TAN": 0.7692307692307693,
+              "VEHICLE_REG": 0.7692307692307693,
+              "INDIAN_MOBILE": 0.782051282051282,
+              "UPI_ID": 0.8333333333333334,
+              "CREDIT_CARD": 0.93
+            },
+            "macro_recall": 0.8583826429980277,
+            "none_fpr": 0.1590909090909091,
+            "accuracy": 0.8530612244897959
+          }
+        ],
+        "avg_incremental_macro_recall": 0.8304323909708525,
+        "final_macro_recall": 0.8583826429980277,
+        "final_recall_on_original_8": 0.8843910256410257,
+        "original_8_recall_at_start": 0.8516346153846154,
+        "forgetting": -0.015970695970695985,
+        "final_background_fpr": 0.1590909090909091
+      }
+    }
+  ]
+}

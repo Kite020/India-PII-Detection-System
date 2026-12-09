@@ -1,0 +1,119 @@
+{
+  "session": 0,
+  "kind": "base",
+  "hyperparameters": {
+    "memory_budget": 1800,
+    "val_per_class": 40,
+    "base_epochs": 40,
+    "base_lr": 0.002,
+    "base_n_pos": 800,
+    "base_beta": 0.5,
+    "inc_epochs": 25,
+    "inc_lr": 0.001,
+    "inc_n_pos": 350,
+    "inc_beta": 0.75,
+    "lam_kd": 1.0,
+    "lam_feat": 3.0,
+    "kd_T": 2.0,
+    "token_dropout": 0.15,
+    "old_head_lr_mult": 0.3,
+    "max_drop": 0.03
+  },
+  "metrics": {
+    "n": 759,
+    "accuracy": 0.8669301712779973,
+    "per_class": {
+      "AADHAAR": {
+        "n": 60,
+        "recall": 0.8333333333333334,
+        "precision": 0.819672131147541,
+        "f1": 0.8264462809917356
+      },
+      "DRIVING_LICENCE": {
+        "n": 46,
+        "recall": 0.8043478260869565,
+        "precision": 0.8809523809523809,
+        "f1": 0.8409090909090908
+      },
+      "GSTIN": {
+        "n": 60,
+        "recall": 1.0,
+        "precision": 1.0,
+        "f1": 1.0
+      },
+      "IFSC": {
+        "n": 46,
+        "recall": 0.8043478260869565,
+        "precision": 0.9024390243902439,
+        "f1": 0.8505747126436782
+      },
+      "PAN": {
+        "n": 46,
+        "recall": 0.8260869565217391,
+        "precision": 0.8444444444444444,
+        "f1": 0.8351648351648352
+      },
+      "PASSPORT": {
+        "n": 46,
+        "recall": 0.8260869565217391,
+        "precision": 0.8837209302325582,
+        "f1": 0.853932584269663
+      },
+      "UAN": {
+        "n": 46,
+        "recall": 0.7391304347826086,
+        "precision": 0.85,
+        "f1": 0.7906976744186046
+      },
+      "VOTER_ID": {
+        "n": 46,
+        "recall": 0.8695652173913043,
+        "precision": 0.9523809523809523,
+        "f1": 0.909090909090909
+      },
+      "__NONE__": {
+        "n": 363,
+        "recall": 0.8925619834710744,
+        "precision": 0.8415584415584415,
+        "f1": 0.8663101604278075
+      }
+    },
+    "macro_recall": 0.8378623188405798,
+    "none_fpr": 0.10743801652892562,
+    "pii_recall": 0.8434343434343434,
+    "bare": {
+      "n": 246,
+      "pii_flagged_as_class": 0.32142857142857145,
+      "background_flagged_as_pii": 0.30246913580246915
+    }
+  },
+  "train_samples": 13400,
+  "seconds": 41.1,
+  "accepted": true,
+  "version": "v0001",
+  "note": "base model: 8 built-in Indian identifiers",
+  "classes": [
+    "__NONE__",
+    "AADHAAR",
+    "PAN",
+    "GSTIN",
+    "IFSC",
+    "DRIVING_LICENCE",
+    "VOTER_ID",
+    "PASSPORT",
+    "UAN"
+  ],
+  "active": {
+    "__NONE__": true,
+    "AADHAAR": true,
+    "PAN": true,
+    "GSTIN": true,
+    "IFSC": true,
+    "DRIVING_LICENCE": true,
+    "VOTER_ID": true,
+    "PASSPORT": true,
+    "UAN": true
+  },
+  "created_at": "2026-10-19T09:28:09",
+  "memory_samples": 1800
+}

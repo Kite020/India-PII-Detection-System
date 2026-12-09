@@ -1,0 +1,14 @@
+{% extends "base.html" %}{% block title %}Managed identifiers{% endblock %}{% block body %}
+<div class="row"><h1>Managed data identifiers</h1><a class="btn pri right" href="{{ url_for('main.identifier_new') }}">Add new identifier</a></div>
+<p class="sub">New identifiers are added with <b>class-incremental learning</b>: the model learns the new class from a few examples while a replay memory protects what it already knows. Active model: <b>{{ status.version }}</b> · {{ status.classes|length }} classes.</p>
+{% if busy %}<div class="warn" style="margin-bottom:14px">A learning session is running…</div>{% endif %}
+<div class="card"><div class="hd"><h2>Learned (custom) identifiers ({{ custom|length }})</h2></div><div class="bd flush"><table><thead><tr><th>Key</th><th>Label</th><th>Pattern</th><th>Checksum</th><th>Learned in</th><th>Status</th><th></th></tr></thead><tbody>
+{% for s in custom %}<tr><td class="mono">{{ s.key }}</td><td>{{ s.label }}</td><td class="mono">{{ s.regex }}</td><td>{{ s.checksum or '-' }}</td><td>{{ s.learned_in_version or '-' }}</td>
+<td><span class="badge {{ 'b-ok' if s.active else 'b-skipped' }}">{{ 'active' if s.active else 'inactive' }}</span></td>
+<td class="nowrap"><form method="post" action="{{ url_for('main.identifier_toggle', key=s.key) }}" style="display:inline"><input type="hidden" name="csrf_token" value="{{ csrf_token }}"><input type="hidden" name="active" value="{{ '0' if s.active else '1' }}"><button class="btn sm">{{ 'Disable' if s.active else 'Enable' }}</button></form></td></tr>
+{% else %}<tr><td colspan="7" class="muted">None yet. Click “Add new identifier”.</td></tr>{% endfor %}</tbody></table></div></div>
+<div class="card"><div class="hd"><h2>Built-in identifiers ({{ builtin|length }})</h2></div><div class="bd flush"><table><thead><tr><th>Key</th><th>Label</th><th>Category</th><th>Validation</th><th>Languages</th></tr></thead><tbody>
+{% for s in builtin %}<tr><td class="mono">{{ s.key }}</td><td>{{ s.label }}<br><span class="muted">{{ s.description }}</span></td><td>{{ s.category }}</td><td>{{ s.validation }}</td><td>{{ s.languages|join(', ') }}</td></tr>{% endfor %}</tbody></table></div></div>
+{% if learn %}<div class="card"><div class="hd"><h2>Learning sessions</h2></div><div class="bd flush"><table><thead><tr><th>Identifier</th><th>Status</th><th>Started</th><th></th></tr></thead><tbody>
+{% for l in learn %}<tr><td class="mono">{{ l.key }}</td><td><span class="badge b-{{ l.status }}">{{ l.status }}</span></td><td>{{ l.created_at|dt }}</td><td><a href="{{ url_for('main.learn_status', learn_id=l.id) }}">details</a></td></tr>{% endfor %}</tbody></table></div></div>{% endif %}
+{% endblock %}

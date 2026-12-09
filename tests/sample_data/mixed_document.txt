@@ -1,0 +1,47 @@
+CUSTOMER ONBOARDING FORM / ग्राहक पंजीकरण फॉर्म
+
+Name / नाम: Rahul Sharma
+Address: 42, MG Road, Bengaluru, Karnataka
+
+Aadhaar Card Details / आधार कार्ड विवरण:
+आधार संख्या: 7834 1290 5612
+
+PAN Card:
+PAN Number: BNZAA5678K
+
+GST Registration (for business customers):
+GSTIN: 29BNZAA5678K1ZU
+
+Bank Details / બેંક વિગતો:
+IFSC Code: HDFC0001234
+Account holder's driving licence for KYC: DL Number KA0420230012345
+
+Voter ID (EPIC) submitted separately: ABC1234567
+
+Passport (for NRI applicants): K1234567
+
+EPFO Universal Account Number (UAN): 101234567890
+
+---
+ગુજરાતી વિભાગ (Gujarati Section):
+આધાર નંબર: 612478390521
+પાન કાર્ડ: BXYPM4567G
+
+---
+Unrelated numbers that should NOT be flagged as Aadhaar/PAN/UAN
+(these are structurally 12-digit or lookalike but are NOT valid IDs):
+
+Order ID: 999999999999
+Invoice reference: 123456789012
+Customer support phone: +91-9876543210 (10-digit mobile, different shape)
+Random tracking number: ABCDE1234Z  (fails PAN category-code check on 4th char rule test)
+Sequential test filler: 012345678901
+Repeated digit filler: 555555555555
+
+Random alphanumeric noise that looks PAN-shaped but has invalid category code:
+QWERT1234Y
+
+Random GSTIN-shaped string with a deliberately wrong checksum digit:
+29BNZAA5678K1ZX
+
+A bare 12-digit number with no label or context anywhere nearby: 481059273648

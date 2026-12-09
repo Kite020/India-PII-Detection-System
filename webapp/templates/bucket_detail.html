@@ -1,0 +1,26 @@
+{% extends "base.html" %}{% block title %}{{ bucket }}{% endblock %}{% block body %}
+<div class="crumbs"><a href="{{ url_for('main.buckets') }}">S3 buckets</a> › <a href="{{ url_for('main.bucket_detail', name=bucket) }}">{{ bucket }}</a>
+{% for n,p in crumbs %} › <a href="{{ url_for('main.bucket_detail', name=bucket, prefix=p) }}">{{ n }}</a>{% endfor %}</div>
+<div class="row"><h1>{{ bucket }}</h1><div class="right row">
+<a class="btn pri" href="{{ url_for('main.job_new', bucket=bucket) }}">Scan this bucket</a>
+<form method="post" action="{{ url_for('main.bucket_sample', name=bucket) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token }}"><button class="btn">Add sample data</button></form>
+<form method="post" action="{{ url_for('main.bucket_delete', name=bucket) }}" onsubmit="return confirm('Delete this bucket? It must be empty.')"><input type="hidden" name="csrf_token" value="{{ csrf_token }}"><button class="btn danger">Delete</button></form></div></div>
+<p class="sub">{{ total }} object(s) · {{ total_size|filesize }}</p>
+<div class="card"><div class="hd"><h2>Upload</h2></div><div class="bd">
+<form id="upload-form" action="{{ url_for('main.bucket_upload', name=bucket) }}" method="post" enctype="multipart/form-data">
+<div class="drop" id="drop">Drag &amp; drop files here, or
+<label class="btn sm" style="margin:0 4px">Choose files<input id="file-input" type="file" multiple hidden></label>
+<label class="btn sm">Choose folder<input id="dir-input" type="file" webkitdirectory directory multiple hidden></label>
+<div id="picked" class="muted" style="margin-top:8px"></div></div>
+<div class="row" style="margin-top:10px"><input type="text" name="prefix" value="{{ prefix }}" placeholder="optional folder prefix e.g. hr/2024/" style="max-width:320px">
+<label><input type="checkbox" name="extract_zip"> extract .zip files into the bucket</label>
+<button class="btn pri right">Upload to bucket</button></div>
+<div style="display:none;margin-top:10px" class="bar"><i id="upbar" style="width:0"></i></div><div id="upmsg" class="muted"></div></form></div></div>
+<div class="card"><div class="hd"><h2>Objects</h2></div><div class="bd flush"><table><thead><tr><th>Name</th><th>Type</th><th>Size</th><th>Scan eligibility</th><th>Findings</th><th></th></tr></thead><tbody>
+{% for f in folders %}<tr><td>📁 <a href="{{ url_for('main.bucket_detail', name=bucket, prefix=prefix ~ f.name ~ '/') }}">{{ f.name }}/</a></td><td>Folder</td><td>{{ f.size|filesize }}</td><td class="muted">{{ f.count }} objects</td><td></td><td></td></tr>{% endfor %}
+{% for f in files %}<tr><td class="mono">{{ f.name }}</td><td>{{ f.obj.storage_class }}</td><td>{{ f.obj.size|filesize }}</td>
+<td>{% if f.status=='SCANNABLE' %}<span class="badge b-ok">scannable</span>{% else %}<span class="badge b-skipped" title="{{ f.reason }}">skipped</span> <span class="muted">{{ f.reason }}</span>{% endif %}</td>
+<td>{{ counts.get(f.obj.key, '') }}</td>
+<td><form method="post" action="{{ url_for('main.object_delete', name=bucket) }}" onsubmit="return confirm('Delete object?')"><input type="hidden" name="csrf_token" value="{{ csrf_token }}"><input type="hidden" name="key" value="{{ f.obj.key }}"><input type="hidden" name="prefix" value="{{ prefix }}"><button class="btn sm danger">Delete</button></form></td></tr>
+{% endfor %}{% if not folders and not files %}<tr><td colspan="6" class="muted">Empty. Upload files or a folder above.</td></tr>{% endif %}</tbody></table></div></div>
+{% endblock %}

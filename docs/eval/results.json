@@ -1,0 +1,328 @@
+{
+  "scenario": [
+    "PHONE_NUMBER",
+    "POLICY_NO",
+    "MRN",
+    "EMP_ID"
+  ],
+  "examples_per_session": {
+    "PHONE_NUMBER": 80,
+    "POLICY_NO": 32,
+    "MRN": 12,
+    "EMP_ID": 8
+  },
+  "gliner_available": false,
+  "learn": {
+    "PHONE_NUMBER": {
+      "promoted": true,
+      "decision": "accepted",
+      "n_examples": 80,
+      "old_macro_recall_before": 0.8282210061443932,
+      "old_macro_recall_after": 0.8900777649769586,
+      "held_out_headline": 1.0
+    },
+    "POLICY_NO": {
+      "promoted": true,
+      "decision": "accepted",
+      "n_examples": 32,
+      "old_macro_recall_before": 0.8800691244239631,
+      "old_macro_recall_after": 0.9276529697900666,
+      "held_out_headline": 1.0
+    },
+    "MRN": {
+      "promoted": true,
+      "decision": "accepted",
+      "n_examples": 12,
+      "old_macro_recall_before": 0.91988767281106,
+      "old_macro_recall_after": 0.9246908602150539,
+      "held_out_headline": 1.0
+    },
+    "EMP_ID": {
+      "promoted": true,
+      "decision": "accepted",
+      "n_examples": 8,
+      "old_macro_recall_before": 0.9224462365591399,
+      "old_macro_recall_after": 0.9179007820136853,
+      "held_out_headline": 1.0
+    }
+  },
+  "false_alarm_on_lookalikes": {
+    "PHONE_NUMBER": {
+      "rates": {
+        "numbers_named_other_column": 0.0,
+        "numbers_generic_header": 0.0042,
+        "numbers_headerless": 0.0,
+        "timestamps": 0.0,
+        "dates_amounts": 0.0,
+        "prose_numbers": 0.0
+      },
+      "mean": 0.0007,
+      "max": 0.0042,
+      "worst": "numbers_generic_header"
+    },
+    "POLICY_NO": {
+      "rates": {
+        "numbers_named_other_column": 0.0,
+        "numbers_generic_header": 0.0,
+        "numbers_headerless": 0.0,
+        "timestamps": 0.0,
+        "dates_amounts": 0.0,
+        "prose_numbers": 0.0
+      },
+      "mean": 0.0,
+      "max": 0.0,
+      "worst": "numbers_named_other_column"
+    },
+    "MRN": {
+      "rates": {
+        "numbers_named_other_column": 0.0,
+        "numbers_generic_header": 0.0,
+        "numbers_headerless": 0.0,
+        "timestamps": 0.0,
+        "dates_amounts": 0.0,
+        "same_layout_other_prefix": 0.0,
+        "prose_numbers": 0.0
+      },
+      "mean": 0.0,
+      "max": 0.0,
+      "worst": "numbers_named_other_column"
+    },
+    "EMP_ID": {
+      "rates": {
+        "numbers_named_other_column": 0.0,
+        "numbers_generic_header": 0.0,
+        "numbers_headerless": 0.0,
+        "timestamps": 0.0,
+        "dates_amounts": 0.0,
+        "same_layout_other_prefix": 0.0,
+        "prose_numbers": 0.0
+      },
+      "mean": 0.0,
+      "max": 0.0,
+      "worst": "numbers_named_other_column"
+    }
+  },
+  "fresh_value_recall": {
+    "PHONE_NUMBER": {
+      "table_named": 1.0,
+      "sentence_keyword": 1.0,
+      "table_generic": 0.7292,
+      "table_headerless": 0.7292,
+      "sentence_bare": 0.35
+    },
+    "POLICY_NO": {
+      "table_named": 1.0,
+      "sentence_keyword": 0.9875,
+      "table_generic": 0.7,
+      "table_headerless": 0.7083,
+      "sentence_bare": 0.5625
+    },
+    "MRN": {
+      "table_named": 1.0,
+      "sentence_keyword": 1.0,
+      "table_generic": 1.0,
+      "table_headerless": 1.0,
+      "sentence_bare": 0.875
+    },
+    "EMP_ID": {
+      "table_named": 1.0,
+      "sentence_keyword": 1.0,
+      "table_generic": 1.0,
+      "table_headerless": 1.0,
+      "sentence_bare": 0.675
+    }
+  },
+  "with_context_recall": {
+    "PHONE_NUMBER": 1.0,
+    "POLICY_NO": 0.9938,
+    "MRN": 1.0,
+    "EMP_ID": 1.0
+  },
+  "without_context_recall": {
+    "PHONE_NUMBER": 0.7292,
+    "POLICY_NO": 0.7042,
+    "MRN": 1.0,
+    "EMP_ID": 1.0
+  },
+  "forgetting_matrix": {
+    "PHONE_NUMBER": {
+      "PHONE_NUMBER": 1.0
+    },
+    "POLICY_NO": {
+      "PHONE_NUMBER": 1.0,
+      "POLICY_NO": 0.9938
+    },
+    "MRN": {
+      "PHONE_NUMBER": 1.0,
+      "POLICY_NO": 1.0,
+      "MRN": 1.0
+    },
+    "EMP_ID": {
+      "PHONE_NUMBER": 1.0,
+      "POLICY_NO": 1.0,
+      "MRN": 1.0,
+      "EMP_ID": 1.0
+    }
+  },
+  "ablation_policy": {
+    "cell only": {
+      "table_named": 0.75,
+      "sentence_keyword": 1.0,
+      "table_generic": 0.7208,
+      "table_headerless": 0.7333,
+      "sentence_bare": 0.5625
+    },
+    "+ column headers": {
+      "table_named": 1.0,
+      "sentence_keyword": 1.0,
+      "table_generic": 0.7208,
+      "table_headerless": 0.7333,
+      "sentence_bare": 0.5625
+    },
+    "+ headers + column vote": {
+      "table_named": 1.0,
+      "sentence_keyword": 1.0,
+      "table_generic": 0.7208,
+      "table_headerless": 0.7333,
+      "sentence_bare": 0.5625
+    }
+  },
+  "per_layout_policy": {
+    "AAA-9999-999999": {
+      "n": 30,
+      "table_named": 1.0,
+      "sentence_keyword": 1.0,
+      "table_generic": 1.0,
+      "table_headerless": 1.0,
+      "sentence_bare": 0.667
+    },
+    "AAA/99999999": {
+      "n": 30,
+      "table_named": 1.0,
+      "sentence_keyword": 1.0,
+      "table_generic": 1.0,
+      "table_headerless": 1.0,
+      "sentence_bare": 0.833
+    },
+    "AA999999999": {
+      "n": 30,
+      "table_named": 1.0,
+      "sentence_keyword": 1.0,
+      "table_generic": 0.9,
+      "table_headerless": 0.967,
+      "sentence_bare": 0.733
+    },
+    "9999999999": {
+      "n": 30,
+      "table_named": 1.0,
+      "sentence_keyword": 0.9,
+      "table_generic": 0.0,
+      "table_headerless": 0.0,
+      "sentence_bare": 0.0
+    },
+    "AAA-AAAA-99999999": {
+      "n": 16,
+      "table_named": 1.0,
+      "sentence_keyword": 1.0,
+      "table_generic": 0.688,
+      "table_headerless": 0.812,
+      "sentence_bare": 0.812
+    },
+    "99999999999": {
+      "n": 30,
+      "table_named": 1.0,
+      "sentence_keyword": 1.0,
+      "table_generic": 0.0,
+      "table_headerless": 0.0,
+      "sentence_bare": 0.0
+    },
+    "AA99-9999-9999": {
+      "n": 30,
+      "table_named": 1.0,
+      "sentence_keyword": 1.0,
+      "table_generic": 0.967,
+      "table_headerless": 0.9,
+      "sentence_bare": 0.667
+    },
+    "A/9999/99999999": {
+      "n": 30,
+      "table_named": 1.0,
+      "sentence_keyword": 1.0,
+      "table_generic": 0.933,
+      "table_headerless": 0.967,
+      "sentence_bare": 0.867
+    },
+    "AAAAA-AAAA-99999999": {
+      "n": 10,
+      "table_named": 1.0,
+      "sentence_keyword": 1.0,
+      "table_generic": 1.0,
+      "table_headerless": 1.0,
+      "sentence_bare": 0.7
+    },
+    "AAAA-AAAA-99999999": {
+      "n": 4,
+      "table_named": 1.0,
+      "sentence_keyword": 1.0,
+      "table_generic": 0.75,
+      "table_headerless": 0.5,
+      "sentence_bare": 0.5
+    }
+  },
+  "false_positive_pct": {
+    "order_id (10 digits)": {
+      "PHONE_NUMBER": 0.0,
+      "POLICY_NO": 0.0,
+      "MRN": 0.0,
+      "EMP_ID": 0.0
+    },
+    "tracking_no (12 digits)": {
+      "PHONE_NUMBER": 0.0,
+      "POLICY_NO": 0.0,
+      "MRN": 0.0,
+      "EMP_ID": 0.0
+    },
+    "random 9-11 digits, no header": {
+      "PHONE_NUMBER": 0.0,
+      "POLICY_NO": 0.0,
+      "MRN": 0.0,
+      "EMP_ID": 0.0
+    },
+    "amount": {
+      "PHONE_NUMBER": 0.0,
+      "POLICY_NO": 0.0,
+      "MRN": 0.0,
+      "EMP_ID": 0.0
+    },
+    "pincode": {
+      "PHONE_NUMBER": 0.0,
+      "POLICY_NO": 0.0,
+      "MRN": 0.0,
+      "EMP_ID": 0.0
+    },
+    "10d starting 6-9, header 'value'": {
+      "PHONE_NUMBER": 0.0,
+      "POLICY_NO": 0.0,
+      "MRN": 0.0,
+      "EMP_ID": 0.0
+    },
+    "10d, no header": {
+      "PHONE_NUMBER": 0.0,
+      "POLICY_NO": 0.0,
+      "MRN": 0.0,
+      "EMP_ID": 0.0
+    },
+    "unix timestamps, no header": {
+      "PHONE_NUMBER": 0.0,
+      "POLICY_NO": 0.0,
+      "MRN": 0.0,
+      "EMP_ID": 0.0
+    },
+    "11d, no header": {
+      "PHONE_NUMBER": 0.0,
+      "POLICY_NO": 0.0,
+      "MRN": 0.0,
+      "EMP_ID": 0.0
+    }
+  }
+}

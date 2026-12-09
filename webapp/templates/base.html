@@ -1,0 +1,19 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="csrf" content="{{ csrf_token }}"><title>{% block title %}Macie++{% endblock %} · Macie++</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/app.css') }}"></head><body>
+<header class="top"><a class="brand" href="{{ url_for('main.dashboard') }}">Macie<b>++</b></a><span style="color:#aab7b8">Sensitive data discovery for India</span>
+<div class="meta"><span>Storage: {{ backend.describe() }}</span><span>Model: {{ model or 'none' }}</span></div></header>
+<div class="layout"><nav class="side">
+{% set ep = request.endpoint or '' %}
+<a href="{{ url_for('main.dashboard') }}" class="{{ 'on' if ep=='main.dashboard' }}">Summary</a>
+<h6>Discovery</h6>
+<a href="{{ url_for('main.buckets') }}" class="{{ 'on' if ep.startswith('main.bucket') }}">S3 buckets</a>
+<a href="{{ url_for('main.jobs') }}" class="{{ 'on' if ep.startswith('main.job') }}">Jobs</a>
+<a href="{{ url_for('main.findings') }}" class="{{ 'on' if ep=='main.findings' }}">Findings</a>
+<h6>Settings</h6>
+<a href="{{ url_for('main.identifiers') }}" class="{{ 'on' if ep.startswith('main.identifier') or ep.startswith('main.learn') }}">Managed identifiers</a>
+<a href="{{ url_for('main.model') }}" class="{{ 'on' if ep.startswith('main.model') }}">Model &amp; versions</a>
+</nav><main>
+{% with msgs = get_flashed_messages(with_categories=true) %}{% for c,m in msgs %}<div class="flash {{ c }}">{{ m }}</div>{% endfor %}{% endwith %}
+{% block body %}{% endblock %}</main></div>
+<script src="{{ url_for('static', filename='js/app.js') }}"></script></body></html>

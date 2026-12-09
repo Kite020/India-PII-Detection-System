@@ -1,0 +1,13 @@
+# Runtime
+Flask>=3.0
+numpy>=1.26
+scipy>=1.11
+boto3>=1.34          # only used when STORAGE_BACKEND=s3 / model mirror
+pypdf>=4.0           # optional: PDF text extraction
+gunicorn>=21.2       # production WSGI server (Linux/EC2)
+
+# optional: GLiNER zero-shot span model (semantic second opinion for learned identifiers)
+# gliner>=0.2.7
+# tiktoken        # GLiNER's tokenizer needs these on some machines (seen on macOS / Python 3.13)
+# protobuf
+# sentencepiece

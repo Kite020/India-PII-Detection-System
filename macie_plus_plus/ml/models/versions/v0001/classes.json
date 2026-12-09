@@ -1,0 +1,27 @@
+{
+  "classes": [
+    "__NONE__",
+    "AADHAAR",
+    "PAN",
+    "GSTIN",
+    "IFSC",
+    "DRIVING_LICENCE",
+    "VOTER_ID",
+    "PASSPORT",
+    "UAN"
+  ],
+  "active": {
+    "__NONE__": true,
+    "AADHAAR": true,
+    "PAN": true,
+    "GSTIN": true,
+    "IFSC": true,
+    "DRIVING_LICENCE": true,
+    "VOTER_ID": true,
+    "PASSPORT": true,
+    "UAN": true
+  },
+  "meta": {
+    "version": "v0001"
+  }
+}
