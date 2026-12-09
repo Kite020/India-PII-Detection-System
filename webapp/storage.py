@@ -295,6 +295,33 @@ class S3Backend(StorageBackend):
     def describe(self):
         return f"Amazon S3 ({self.region}{', ' + self.endpoint_url if self.endpoint_url else ''})"
 
+class VisitorStorage:
+    """
+    Provides an isolated LocalBackend for each anonymous visitor.
+    Each visitor gets a separate directory and independent buckets.
+    """
+
+    def __init__(self, root: str):
+        self.root = os.path.abspath(root)
+        os.makedirs(self.root, exist_ok=True)
+
+    def for_visitor(self, visitor_id: str) -> LocalBackend:
+        if not visitor_id:
+            raise StorageError("Visitor identity is required.")
+
+        # Hash the visitor ID so the raw session identifier is not used
+        # as a filesystem directory name.
+        import hashlib
+
+        visitor_key = hashlib.sha256(
+            visitor_id.encode("utf-8")
+        ).hexdigest()
+
+        visitor_root = os.path.join(
+            self.root, "visitors", visitor_key
+        )
+
+        return LocalBackend(visitor_root)
 
 def make_backend(cfg) -> StorageBackend:
     if cfg.STORAGE_BACKEND == "s3":

@@ -65,9 +65,29 @@ def create_app(config: Config | None = None, storage=None) -> Flask:
     runtime = Runtime(cfg.DATA_DIR)
     db = Database(os.path.join(cfg.DATA_DIR, "macie_pp.db"))
     backend = storage or make_backend(cfg)
+
+    if cfg.STORAGE_BACKEND == "local":
+        from .storage import VisitorStorage
+
+        visitor_storage = VisitorStorage(
+            os.path.join(cfg.DATA_DIR, "s3")
+        )
+    else:
+        visitor_storage = None
     app.extensions["macie"] = {
-        "cfg": cfg, "runtime": runtime, "db": db, "storage": backend,
-        "jobs": JobManager(db, backend, runtime, os.path.join(cfg.DATA_DIR, "reports"), cfg.SCAN_WORKERS),
+        "cfg": cfg,
+        "runtime": runtime,
+        "db": db,
+        "storage": backend,
+        "visitor_storage": visitor_storage,
+        "jobs": JobManager(
+            db,
+            backend,
+            runtime,
+            os.path.join(cfg.DATA_DIR, "reports"),
+            cfg.SCAN_WORKERS,
+            visitor_storage=visitor_storage,
+        ),
         "learn": LearnManager(db, runtime),
     }
     if cfg.MODEL_S3_URI and cfg.STORAGE_BACKEND == "s3":
