@@ -4,7 +4,9 @@ import sqlite3
 
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS jobs (
-  id TEXT PRIMARY KEY, name TEXT NOT NULL, description TEXT DEFAULT '',
+  id TEXT PRIMARY KEY,
+  visitor_id TEXT NOT NULL DEFAULT '',
+  name TEXT NOT NULL, description TEXT DEFAULT '',
   status TEXT NOT NULL, created_at TEXT NOT NULL, started_at TEXT, finished_at TEXT,
   mode TEXT NOT NULL, enabled_types TEXT NOT NULL, scope_json TEXT NOT NULL,
   objects_total INTEGER DEFAULT 0, objects_scanned INTEGER DEFAULT 0, objects_skipped INTEGER DEFAULT 0,
@@ -34,7 +36,9 @@ CREATE TABLE IF NOT EXISTS findings (
 CREATE INDEX IF NOT EXISTS ix_findings_job ON findings(job_id);
 CREATE INDEX IF NOT EXISTS ix_findings_bucket ON findings(bucket, object_key);
 CREATE TABLE IF NOT EXISTS learn_jobs (
-  id TEXT PRIMARY KEY, key TEXT NOT NULL, label TEXT, status TEXT NOT NULL,
+  id TEXT PRIMARY KEY,
+  visitor_id TEXT NOT NULL DEFAULT '',
+  key TEXT NOT NULL, label TEXT, status TEXT NOT NULL,
   created_at TEXT NOT NULL, finished_at TEXT, log TEXT DEFAULT '', report_json TEXT, error TEXT
 );
 """
@@ -47,6 +51,29 @@ class Database:
         with self.conn() as c:
             c.execute("PRAGMA journal_mode=WAL")
             c.executescript(SCHEMA)
+            # Add visitor ownership to existing databases.
+            # Existing records remain unowned and will not be exposed to visitors.
+            for table in ("jobs", "learn_jobs"):
+                columns = {
+                    row["name"]
+                    for row in c.execute(f"PRAGMA table_info({table})").fetchall()
+                }
+
+                if "visitor_id" not in columns:
+                    c.execute(
+                        f"ALTER TABLE {table} "
+                        "ADD COLUMN visitor_id TEXT NOT NULL DEFAULT ''"
+                    )
+
+            c.execute(
+                "CREATE INDEX IF NOT EXISTS ix_jobs_visitor "
+                "ON jobs(visitor_id)"
+            )
+
+            c.execute(
+                "CREATE INDEX IF NOT EXISTS ix_learn_jobs_visitor "
+                "ON learn_jobs(visitor_id)"
+            )            
             # a restart must not leave jobs "running" forever
             c.execute("UPDATE jobs SET status='FAILED', error='interrupted by server restart' "
                       "WHERE status IN ('RUNNING','QUEUED')")
